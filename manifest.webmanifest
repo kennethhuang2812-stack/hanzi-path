@@ -1,7 +1,7 @@
 {
   "name": "Hanzi Path",
   "short_name": "Hanzi Path",
-  "description": "Learn Chinese with short lessons, spaced review, tone drills and handwriting.",
+  "description": "Learn Chinese by scrolling short animated clips, with word cards, flashcards and a course.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
