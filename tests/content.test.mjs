@@ -1,0 +1,40 @@
+// Checks the clip scripts against the dictionary. Run: node --test tests/content.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+const window = {};
+for (const f of ['feed/dict.js', 'feed/clips.js', 'feed/art.js']) new Function('window', read(f))(window);
+const words = new Map(window.HP_WORDS.split('\n').map(l => l.split('|')).map(r => [r[0], r]));
+const chars = new Map(window.HP_CHARS.split('\n').map(l => l.split('|')).map(r => [r[0], r]));
+const tokens = c => c.lines.flatMap(l => l[1].split(' ').map(t => t.replace(/[，。！？、…]+$/, '')));
+
+test('every word in every clip has a dictionary entry', () => {
+  for (const c of window.HP_CLIPS) for (const w of tokens(c)) assert.ok(words.has(w), `${c.id}: ${w}`);
+});
+test('dictionary entries are complete', () => {
+  for (const [w, r] of words) {
+    assert.equal(r.length, 8, w);
+    assert.equal(r[1].split(' ').length, [...w].length, `pinyin syllables: ${w}`);
+    for (const s of r[1].split(' ')) assert.match(s, /^[a-zv]+[1-5]$/, w);
+    assert.ok(r[6].includes(w), `example does not use ${w}`);
+    if ([...w].length > 1) for (const ch of w) assert.ok(chars.has(ch), `character ${ch} in ${w}`);
+  }
+});
+test('clips are well formed', () => {
+  assert.equal(new Set(window.HP_CLIPS.map(c => c.id)).size, window.HP_CLIPS.length);
+  for (const c of window.HP_CLIPS) {
+    assert.ok(c.video || window.HP_ART.SETS[c.scene], c.id);
+    const cast = c.video ? null : window.HP_ART.SETS[c.scene].cast.map(k => k[0]);
+    for (const [who, , en, o] of c.lines) {
+      assert.ok(en, c.id);
+      if (c.video) assert.ok(o.at[1] > o.at[0], c.id);
+      else { assert.ok(cast.includes(who), `${c.id}: ${who}`); for (const k of Object.keys(o)) assert.ok(cast.includes(k), `${c.id}: ${k}`); }
+    }
+  }
+});
+test('the offline cache lists every feed file the page loads', () => {
+  const sw = read('sw.js');
+  for (const [, f] of read('index.html').matchAll(/(?:src|href)="(feed\/[^"]+)"/g)) assert.ok(sw.includes(`'./${f}'`), f);
+});
