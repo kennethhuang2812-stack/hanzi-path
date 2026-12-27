@@ -39,12 +39,14 @@ Listening uses the browser's own speech recognition, which may send audio to the
 
 Clips are scripts in `feed/clips.js`, acted out by the characters and sets in `feed/art.js` and spoken by the phone's Chinese voice. To add one, write its lines, add any new words to `feed/dict.js`, then run `node --test tests/*.test.mjs`, which names any word that is missing.
 
-### Adding YouTube videos
+### Adding YouTube and TikTok videos
 
-Real videos are listed in `feed/videos.js` and play in YouTube's own player, so they need a connection and may show adverts. YouTube's rules don't allow anything drawn over the player, which is why captions and word cards sit below it.
+Real videos are listed in `feed/videos.js` and play in YouTube's or TikTok's own player, so they need a connection and may show adverts. YouTube's rules don't allow anything drawn over the player, which is why captions and word cards sit below it.
 
 - Most videos list **words to listen for** (`hear`). Don't copy their scripts.
 - Only videos licensed **CC BY** ("Creative Commons Attribution" in the YouTube description) can have full tappable captions (`lines`). Keep the credit.
+- Dramas and cartoons must come from the **rights holder's own channel**, never a fan upload.
+- TikTok clips use `tt` (the number at the end of the video's address) and the account name in `by`. TikTok's player has no speed control.
 - Owners can remove a video or stop it playing elsewhere at any time. The app then says so and you can swipe on.
 
 Filmed clips work too: the top of `feed/clips.js` shows how to point a clip at a video file with timed captions. Only use footage you have the rights to.

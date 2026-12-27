@@ -4,7 +4,7 @@ window.HPSpeak = (app, F) => {
 const { $, ic, toast, stage, say, keep, scene, SETS } = F.kit, { DICT, byId } = F;
 const CAST = { duck: ['Yaya', '鸭鸭'], cat: ['Xiaoju', '小橘'], rabbit: ['Tutu', '兔兔'], tortoise: ['Grandpa Tortoise', '龟爷爷'], mum: ['Mum', '妈妈'] };
 const PASS = .7;
-const clips = Object.values(byId).filter(c => !c.video && !c.yt).sort((a, b) => a.hsk - b.hsk);
+const clips = Object.values(byId).filter(c => !c.video && !c.web).sort((a, b) => a.hsk - b.hsk);
 const roles = c => SETS[c.scene].cast.map(k => k[0]);
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
