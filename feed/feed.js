@@ -127,7 +127,7 @@ const loadYT = () => ytApi ||= new Promise((ok, fail) => { if (window.YT?.Player
   window.onYouTubeIframeAPIReady = ok; const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { ytApi = null; s.remove(); fail(); }; document.head.append(s); });
 // TikTok's player behind the same few methods as YouTube's. It is steered by messages: developers.tiktok.com/doc/embed-player
 class TikTokPlayer {
-  constructor(box, id, events) { this.t = 0; this.s = -1; this.f = document.createElement('iframe'); this.f.allow = 'autoplay; fullscreen'; this.f.title = 'TikTok video'; this.f.src = `https://www.tiktok.com/player/v1/${id}?rel=0&controls=1`;
+  constructor(box, id, events) { this.t = 0; this.s = -1; this.f = document.createElement('iframe'); this.f.allow = 'autoplay; fullscreen'; this.f.title = 'TikTok video'; this.f.src = `https://www.tiktok.com/player/v1/${id}?autoplay=1&rel=0&controls=1`; // without autoplay it often never reports ready
     this.on = e => { if (e.source !== this.f.contentWindow || e.origin !== 'https://www.tiktok.com' || !e.data?.['x-tiktok-player']) return; const { type, value } = e.data;
       if (type === 'onPlayerReady') events.onReady(); else if (type === 'onStateChange') events.onStateChange({ data: this.s = value });
       else if (type === 'onCurrentTime') this.t = value.currentTime; else if (type === 'onPlayerError') events.onError(); else if (type === 'onMute' && !value) events.onSound(); };
