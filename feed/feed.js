@@ -139,10 +139,11 @@ function playTube(c) { playing = false; // true once YouTube says it is playing
         events: { onReady: () => { if (tube !== t) return; t.ready = true; if (!t.held) runTube(c); }, onStateChange: e => tube === t && tubeState(c, e.data), onError: () => broke('YouTube can’t play this one here. Swipe up for the next.') } });
     }, () => broke('No connection to YouTube. Swipe up for the next clip.'));
     t.timer = setInterval(() => followTube(c), 250); }
-  tube.held = false; if (tube.ready) runTube(c); paint(); }
+  const t = tube; t.held = false; clearTimeout(t.wait); t.wait = setTimeout(() => { if (tube === t && !playing) { t.slow = true; tubeNote(); } }, 5000);
+  if (t.ready) runTube(c); paint(); }
 function runTube(c) { const t = tube, p = t.p; if (t.broken) return; tuneTube();
   if (!c.hear) { const at = c.L[line].o.at; if (Math.abs(p.getCurrentTime() - at[0]) > .5) p.seekTo(at[0], true); }
-  p.playVideo(); clearTimeout(t.wait); t.wait = setTimeout(() => { if (tube === t && !playing) { t.slow = true; tubeNote(); } }, 4000); }
+  p.playVideo(); }
 function tubeState(c, s) { // 0 ended, 1 playing, 2 paused, 3 loading; -1 also covers adverts
   if (s === 1) { if (tube.held) { if (card || menu) return tube.p.pauseVideo(); tube.held = false; } clearTimeout(tube.wait); tube.slow = false; playing = true; paint(); }
   else if (s === 2) { playing = false; paint(); }
