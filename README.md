@@ -26,9 +26,18 @@ Audio uses the iPhone's built-in Chinese voice. For a better one: **Settings →
 - **Cards**: saved words, due reviews and bookmarked clips. Each card shows the scene and sentence where you found the word.
 - Finishing a clip earns 2 XP, once a day per clip.
 
+- **Explore**: browse or search every clip by word or level.
+- **Minutes left**: tap it to set a daily goal of 5, 10, 20 or 30 minutes. Watching and speaking both count.
+
+## Speak
+
+Pick a clip and a character. The app plays the other part, then listens to your line and marks each word: green for clear, yellow for the right sound with a different tone, red for missed. It compares sounds, not spelling, so a word that sounds the same counts. Speech recognition guesses from context, so treat the tone marks as a hint, not a test.
+
+Listening uses the browser's own speech recognition, which may send audio to the browser maker to be recognised. It needs a connection and Siri or Dictation turned on, and Apple has not supported it in home-screen apps. Where it isn't available, you can type the line, use the microphone key on a Chinese keyboard, or say it and move on.
+
 ### Adding clips
 
-Clips are scripts in `feed/clips.js`, acted out by the characters and sets in `feed/art.js` and spoken by the phone's Chinese voice. To add one, write its lines, add any new words to `feed/dict.js`, then run `node --test tests/content.test.mjs`, which names any word that is missing.
+Clips are scripts in `feed/clips.js`, acted out by the characters and sets in `feed/art.js` and spoken by the phone's Chinese voice. To add one, write its lines, add any new words to `feed/dict.js`, then run `node --test tests/*.test.mjs`, which names any word that is missing.
 
 Filmed clips work too: the top of `feed/clips.js` shows how to point a clip at a video file with timed captions. Only use footage you have the rights to.
 

@@ -1,4 +1,4 @@
-// Watch feed, word cards and flashcards. index.html calls HPFeed(app) once and passes the shared state in.
+// Watch feed, Explore, word cards and flashcards. Speaking practice is in speak.js. index.html calls HPFeed(app) once and passes the shared state in.
 // app: { P() progress, save(), grade(word, ok), speak(text), stop(), voice(), tts(), audioOK(), py(pinyin), today(), award(xp), go(view) }
 window.HPFeed = app => {
 const CLIPS = window.HP_CLIPS, art = window.HP_ART;
@@ -24,7 +24,7 @@ const I = {
   mark: '<path d="M6.5 3.5h11v17L12 16.2 6.5 20.5z"/>',
   on: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.4 4.4 0 0 1 0 6M18.2 6.4a8 8 0 0 1 0 11.2"/>',
   off: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
-  play: '<path d="M8 5l11 7-11 7z" fill="currentColor"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>'
+  play: '<path d="M8 5l11 7-11 7z" fill="currentColor"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>'
 };
 const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
 const $ = (s, r = document) => r.querySelector(s);
@@ -53,10 +53,8 @@ const caption = (c, i) => { const P = app.P(), l = c.L[i];
   return `<p class="zh">${l.toks.map((t, k) => `<span class="tk"><button class="tok${known(t.w) ? ' known' : ''}${P.saved[t.w] ? ' kept' : ''}" data-act="tok" data-w="${t.w}" data-k="${k}">${P.py ? `<span class="tpy">${known(t.w) ? '&nbsp;' : DICT[t.w].py}</span>` : ''}<span class="h">${t.w}</span></button>${t.tail ? `<i class="h">${t.tail}</i>` : ''}</span>`).join('')}</p>${P.fs.en ? `<p class="tr">${l.en}</p>` : ''}`; };
 const slide = n => { const c = byId[list[n]], P = app.P();
   return `<div class="pic" data-act="fpause">${c.video ? `<video src="${c.video}" playsinline preload="auto" muted></video>` : art.scene(c, 's' + n)}</div><div class="scrim"></div>
-<div class="fhead"><span class="lev">HSK ${c.hsk}</span><b class="h">${c.title}</b><span>${c.en}</span></div>
-<button class="snd" data-act="fsound" aria-label="Sound"></button>
 <button class="bigplay" data-act="fpause" aria-label="Play">${ic('play')}</button>
-<div class="low"><div class="rail"><button data-act="freplay" aria-label="Replay this line">${ic('replay')}</button><button data-act="fmenu" aria-label="Caption settings">Aa</button><button data-act="frate" aria-label="Playback speed"></button><button data-act="fmark" aria-label="Bookmark clip" aria-pressed="${!!P.marks[c.id]}">${ic('mark')}</button></div>
+<div class="low"><div class="side"><div class="fhead"><span class="lev">HSK ${c.hsk}</span><b class="h">${c.title}</b><span>${c.en}</span></div><div class="rail"><button data-act="fspeak" aria-label="Act out this scene">${ic('mic')}</button><button data-act="freplay" aria-label="Replay this line">${ic('replay')}</button><button data-act="fmenu" aria-label="Caption settings">Aa</button><button data-act="frate" aria-label="Playback speed"></button><button data-act="fmark" aria-label="Bookmark clip" aria-pressed="${!!P.marks[c.id]}">${ic('mark')}</button></div></div>
 <div class="cap" data-size="${P.fs.size}"></div><div class="segs">${c.L.map(() => '<i></i>').join('')}</div></div>`; };
 
 function build() { // keep only the clips next to the current one in the page
@@ -65,21 +63,22 @@ function build() { // keep only the clips next to the current one in the page
 }
 function grow() { const f = $('#feed'), from = f.children.length; more(); f.insertAdjacentHTML('beforeend', list.slice(from).map((_, i) => `<section class="slide" data-n="${from + i}"></section>`).join('')); }
 
+// Set props, faces and camera for line i of a drawn clip.
+function stage(el, c, i, s) { const l = c.L[i];
+  el.querySelectorAll('[data-l]').forEach(e => { const [a, b] = e.dataset.l.split('-'); e.classList.toggle('on', i >= +a && i <= +b); });
+  el.querySelectorAll('.ch').forEach(e => { e.dataset.face = l.o[e.dataset.who] || 'open'; e.classList.remove('talk'); });
+  const x = art.SETS[c.scene].cast.find(k => k[0] === l.who)[1];
+  const tx = Math.min(0, Math.max(400 - 400 * s, 200 - x * s)), ty = Math.min(0, Math.max(780 - 780 * s, 390 - 400 * s));
+  $('.cam', el).style.transform = `translate(${tx}px,${ty}px) scale(${s})`; }
 function showLine(n, i) { const el = slideEl(n), c = byId[list[n]], l = c.L[i]; if (!el?.firstChild) return;
   const pic = $('.pic', el); pic.dataset.line = i;
   $('.cap', el).innerHTML = caption(c, i);
   el.querySelectorAll('.segs i').forEach((s, k) => s.className = k <= i ? 'on' : '');
-  if (c.video) return;
-  el.querySelectorAll('[data-l]').forEach(e => { const [a, b] = e.dataset.l.split('-'); e.classList.toggle('on', i >= +a && i <= +b); });
-  el.querySelectorAll('.ch').forEach(e => { e.dataset.face = l.o[e.dataset.who] || 'open'; e.classList.remove('talk'); });
-  const s = i ? 1.13 : 1, x = art.SETS[c.scene].cast.find(k => k[0] === l.who)[1];
-  const tx = Math.min(0, Math.max(400 - 400 * s, 200 - x * s)), ty = Math.max(780 - 780 * s, 390 - 400 * s);
-  $('.cam', el).style.transform = `translate(${tx}px,${Math.min(0, ty)}px) scale(${s})`; }
+  if (!c.video) stage(el, c, i, i ? 1.13 : 1); }
 
 function paint() { const el = slideEl(cur); if (!el?.firstChild) return; const P = app.P(), mute = !hasSound();
   el.classList.toggle('paused', !playing && !card && !menu); el.classList.toggle('carded', !!card); $('.pic', el).classList.toggle('live', playing);
-  $('.snd', el).innerHTML = ic(mute ? 'off' : 'on') + (!unlocked && !P.fs.mute ? '<span>Tap for sound</span>' : '');
-  $('.snd', el).setAttribute('aria-label', mute ? 'Turn sound on' : 'Mute');
+  const snd = $('.snd'); snd.innerHTML = ic(mute ? 'off' : 'on') + (!unlocked && !P.fs.mute ? '<span>Tap for sound</span>' : ''); snd.setAttribute('aria-label', mute ? 'Turn sound on' : 'Mute');
   $('[data-act=frate]', el).textContent = P.fs.rate + '×';
   $('[data-act=fmark]', el).setAttribute('aria-pressed', !!P.marks[clip().id]);
   $('.cap', el).dataset.size = P.fs.size; }
@@ -89,20 +88,22 @@ const lit = k => slideEl(cur)?.querySelectorAll('.tok').forEach((t, j) => t.clas
 const talk = on => { const w = clip().L[line].who; slideEl(cur)?.querySelectorAll('.ch').forEach(e => e.classList.toggle('talk', on && e.dataset.who === w)); };
 const tokAt = (l, ch) => { let n = 0; for (let k = 0; k < l.toks.length; k++) { n += l.toks[k].w.length + l.toks[k].tail.length; if (ch < n) return k; } return -1; };
 
+// Speak a line in its character's voice.
+function say(l, rate, on) { const v = app.voice(), tts = app.tts();
+  if (v) { const u = new SpeechSynthesisUtterance(l.text); u.voice = v; u.lang = v.lang; u.rate = .9 * rate; u.pitch = PITCH[l.who] || 1;
+    u.onstart = on.start; u.onboundary = e => on.word(tokAt(l, e.charIndex)); u.onend = on.end; u.onerror = on.fail;
+    say.u = u; // Safari drops the events of an utterance nothing refers to
+    speechSynthesis.speak(u);
+  } else if (tts) { on.start(); tts.speak(l.text, { language: 'zh-CN', rate: Math.min(1.5, Math.max(.7, rate)) }).then(on.end, on.fail); } else on.fail(); }
 function play(i = line) { halt(); if (cur < 0) return; const c = clip(); line = i; playing = true; showLine(cur, i); paint();
   if (c.video) return playVideo(c);
   const l = c.L[i], rate = app.P().fs.rate, est = 700 + [...l.text].length * 270 / rate, g = gen; let ended = false;
   const done = () => { if (ended || g !== gen) return; ended = true; talk(false); lit(-1); later(next, 450 / rate); };
   const silent = () => { talk(true); let n = 0; l.toks.forEach((t, k) => { later(() => lit(k), n * 270 / rate); n += t.w.length + t.tail.length; }); later(done, est); };
   if (!hasSound() || !app.audioOK()) return silent();
-  const v = app.voice(), tts = app.tts();
-  if (v) { let begun = false; const u = new SpeechSynthesisUtterance(l.text); u.voice = v; u.lang = v.lang; u.rate = .9 * rate; u.pitch = PITCH[l.who] || 1;
-    u.onstart = () => { if (g !== gen) return; begun = true; talk(true); later(done, est * 2.5 + 2500); };
-    u.onboundary = e => { if (g === gen) lit(tokAt(l, e.charIndex)); };
-    u.onend = done; u.onerror = () => { if (g === gen && !begun) { begun = true; silent(); } };
-    play.u = u; // Safari drops the events of an utterance nothing refers to
-    speechSynthesis.speak(u); later(() => { if (!begun) { begun = true; silent(); } }, 1800);
-  } else { talk(true); tts.speak(l.text, { language: 'zh-CN', rate: Math.min(1.5, Math.max(.7, rate)) }).then(done, () => { if (g === gen) silent(); }); } }
+  let begun = false; const g1 = f => (...a) => { if (g === gen) f(...a); };
+  say(l, rate, { start: g1(() => { begun = true; talk(true); later(done, est * 2.5 + 2500); }), word: g1(k => lit(k)), end: done, fail: g1(() => { if (!begun) { begun = true; silent(); } }) });
+  later(() => { if (!begun) { begun = true; silent(); } }, 1800); }
 
 function playVideo(c) { const v = vid(), g = gen, at = c.L[line].o.at; v.muted = !hasSound(); v.playbackRate = app.P().fs.rate; v.currentTime = at[0];
   v.ontimeupdate = () => { if (g !== gen) return; const k = c.L.findIndex(l => v.currentTime >= l.o.at[0] && v.currentTime < l.o.at[1]); if (k > line) { line = k; showLine(cur, k); } if (v.ended || v.currentTime >= c.L[c.L.length - 1].o.at[1]) { v.ontimeupdate = null; finished(); } };
@@ -133,9 +134,9 @@ function openCard(b) { menu = false; $('.fmenu')?.remove(); halt(); playing = fa
 function closeCard(quiet) { if (!card) return; card = null; const el = slideEl(cur); $('.wcard', el)?.remove(); el?.querySelectorAll('.sel').forEach(t => t.classList.remove('sel')); if (!quiet) play(line); }
 const recap = () => { const el = slideEl(cur); $('.cap', el).innerHTML = caption(clip(), line); if (card) drawCard(); };
 
-function keep(w) { const P = app.P();
+function keep(w, c = clip().id, l = line) { const P = app.P();
   if (P.saved[w]) return drop(w);
-  P.saved[w] = { c: clip().id, l: line }; delete P.know[w];
+  P.saved[w] = { c, l }; delete P.know[w];
   if (!P.words[w]) { P.words[w] = { b: 0, d: app.today(), n: 0, x: 0, l: 0 }; P.saved[w].f = 1; }
   toast('Added to your flashcards', 'check'); }
 function drop(w) { const P = app.P(), s = P.saved[w]; delete P.saved[w]; if (s?.f && !P.words[w]?.n) delete P.words[w]; }
@@ -143,6 +144,25 @@ function drop(w) { const P = app.P(), s = P.saved[w]; delete P.saved[w]; if (s?.
 function toast(t, icon) { $('.toast')?.remove(); document.body.insertAdjacentHTML('beforeend', `<div class="toast" role="status">${icon ? ic(icon) : ''}${t}</div>`); const e = $('.toast'); setTimeout(() => e.remove(), 2600); }
 function drawMenu() { $('.fmenu')?.remove(); const P = app.P(); if (!menu) return; const sw = (k, on, t) => `<button class="sw" role="switch" aria-checked="${on}" data-act="fset" data-t="${k}">${t}<i></i></button>`;
   $('.low', slideEl(cur)).insertAdjacentHTML('afterbegin', `<div class="fmenu"><div class="sizes" role="group" aria-label="Text size">${[0, 1, 2].map(s => `<button data-act="fsize" data-i="${s}" aria-pressed="${P.fs.size === s}" style="font-size:${15 + s * 5}px" aria-label="${['Small', 'Medium', 'Large'][s]} text">字</button>`).join('')}</div>${sw('py', P.py, 'Pinyin')}${sw('en', P.fs.en, 'English')}</div>`); }
+
+/* ---------- daily goal: minutes spent watching or speaking ---------- */
+const spent = () => app.P().mins[app.today()] || 0, left = () => Math.max(0, app.P().fs.goal * 60 - spent());
+function drawGoal() { const e = $('.goal'); if (!e) return; const s = left(), g = app.P().fs.goal; e.innerHTML = `<span>${s ? Math.ceil(s / 60) + ' min left' : 'Goal done'}</span><i><b style="width:${Math.min(100, spent() / g / .6)}%"></b></i>`; }
+function drawGoals() { $('.gmenu')?.remove(); if (!goals) return; const g = app.P().fs.goal;
+  $('.top2').insertAdjacentHTML('beforeend', `<div class="gmenu"><b>Minutes a day</b><div class="sizes">${[5, 10, 20, 30].map(n => `<button data-act="fgoal" data-i="${n}" aria-pressed="${g === n}">${n}</button>`).join('')}</div></div>`); }
+let goals = false, ticks = 0;
+setInterval(() => { if (document.hidden || !(playing || api.speaking?.())) return; const P = app.P(), t = app.today(), before = left(); P.mins[t] = spent() + 1;
+  if (before && !left()) { app.award(5); toast('Daily goal reached. +5 XP', 'check'); } else if (++ticks % 15 === 0) app.save(); drawGoal(); }, 1000);
+
+/* ---------- explore ---------- */
+let level = 0, query = '';
+const topBar = v => `<div class="top2"><button class="goal" data-act="fgoals" aria-label="Daily goal"></button><div class="split"><button data-act="feed" ${v === 'feed' ? 'aria-current="page"' : ''}>For you</button><button data-act="explore" ${v === 'explore' ? 'aria-current="page"' : ''}>Explore</button></div>${v === 'feed' ? '<button class="snd" data-act="fsound" aria-label="Sound"></button>' : '<span class="snd0"></span>'}</div>`;
+const flat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[\s，。！？'’]/g, '');
+CLIPS.forEach(c => { c.find = flat([c.title, c.en, ...c.L.flatMap(l => [l.text, l.en]), ...c.words.flatMap(w => [DICT[w].py, DICT[w].en])].join('|')); });
+function grid() { const P = app.P(), q = flat(query), cs = CLIPS.filter(c => (!level || c.hsk === level) && c.find.includes(q));
+  return cs.map((c, i) => `<button data-act="fopen" data-t="${c.id}">${pic({ c: c.id, l: 0 }, 'e' + i)}<span class="lev">HSK ${c.hsk}</span>${P.seen[c.id] ? `<span class="seen" aria-label="Watched">${ic('check')}</span>` : ''}<b class="h">${c.title}</b><span>${c.en}</span></button>`).join('') || `<p class="mute none">No clips match. Try another word or level.</p>`; }
+const explore = () => { const ls = [...new Set(CLIPS.map(c => c.hsk))].sort(); return `${topBar('explore')}<div class="wrap pg explore"><input class="ty" id="find" type="search" placeholder="Search for a word" value="${query.replace(/[&"<]/g, c => `&#${c.charCodeAt()};`)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search clips"><div class="levels" role="group" aria-label="Level">${[0, ...ls].map(n => `<button data-act="flevel" data-i="${n}" aria-pressed="${level === n}">${n ? 'HSK ' + n : 'All'}</button>`).join('')}</div><div class="marks" id="grid">${grid()}</div></div>`; };
+document.addEventListener('input', e => { if (e.target.id === 'find') { query = e.target.value; $('#grid').innerHTML = grid(); dress($('#grid')); } });
 
 /* ---------- flashcards ---------- */
 const still = (s, uid) => { const c = byId[s.c]; return c.video ? `<video src="${c.video}#t=${c.L[s.l].o.at[0]}" muted playsinline preload="metadata"></video>` : art.scene(c, uid); };
@@ -169,8 +189,13 @@ function act(a, b) { const P = app.P(); if (swallow) { swallow = false; if (a ==
   switch (a) {
     case 'feed': app.go('feed'); break;
     case 'cards': app.go('cards'); break;
+    case 'explore': app.go('explore'); break;
+    case 'flevel': level = +b.dataset.i; app.go('explore'); break;
+    case 'fspeak': api.openSpeak(clip().id); break;
+    case 'fgoals': goals = !goals; drawGoals(); break;
+    case 'fgoal': P.fs.goal = +b.dataset.i; app.save(); goals = false; drawGoals(); drawGoal(); break;
     case 'fopen': start = b.dataset.t; app.go('feed'); break;
-    case 'fpause': if (card) closeCard(); else if (menu) { menu = false; drawMenu(); play(line); } else playing ? pause() : play(line); break;
+    case 'fpause': if (goals) { goals = false; drawGoals(); } else if (card) closeCard(); else if (menu) { menu = false; drawMenu(); play(line); } else playing ? pause() : play(line); break;
     case 'fsound': P.fs.mute = !P.fs.mute; app.save(); if (card || menu) paint(); else play(line); break;
     case 'freplay': closeCard(true); menu = false; drawMenu(); play(line); break;
     case 'frate': P.fs.rate = RATES[(RATES.indexOf(P.fs.rate) + 1) % RATES.length]; app.save(); if (card || menu || !playing) paint(); else play(line); break;
@@ -196,15 +221,17 @@ document.addEventListener('keydown', e => { if (cur < 0) return; if (e.key === '
   else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); act('fpause'); } });
 document.addEventListener('visibilitychange', () => { if (cur < 0) return; if (document.hidden) { if (playing) { pause(); act.resume = true; } } else if (act.resume) { act.resume = false; if (!card && !menu) play(line); } });
 
-return {
+const api = {
   DICT, byId, due, act,
+  kit: { $, ic, toast, stage, say, keep, scene: art.scene, SETS: art.SETS },
   // Called on every render of a feed view, after its markup is in the page.
-  html: v => v === 'feed' ? '<div class="feed" id="feed"></div>' : v === 'cards' ? deck() : flashcard(),
-  mount(v) { if (v !== 'feed') return dress(document);
+  html: v => v === 'feed' ? '<div class="feed" id="feed"></div>' + topBar(v) : v === 'explore' ? explore() : v === 'cards' ? deck() : flashcard(),
+  mount(v) { drawGoal(); if (v !== 'feed') return dress(document);
     list = firstPass(); if (start) { list = [start, ...list.filter(x => x !== start)]; start = null; }
     const f = $('#feed'); f.innerHTML = list.map((_, n) => `<section class="slide" data-n="${n}"></section>`).join('');
     let tick = 0; f.onscroll = () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(() => { if (cur >= 0) moveTo(Math.round(f.scrollTop / f.clientHeight)); }); };
     cur = 0; line = 0; build(); play(0); },
-  leave() { if (cur >= 0) { halt(); $('.toast')?.remove(); } cur = -1; card = null; menu = false; playing = false; }
+  leave() { if (cur >= 0) { halt(); $('.toast')?.remove(); } cur = -1; card = null; menu = false; goals = false; playing = false; }
 };
+return api;
 };
