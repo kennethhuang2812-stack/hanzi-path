@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Learn Chinese with short lessons, spaced review, tone drills and handwriting.">
+<meta name="description" content="Learn Chinese by scrolling short animated clips. Tap any word for its meaning, save it, and review it as a flashcard.">
 <meta name="theme-color" content="#cf2b22">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -152,10 +152,16 @@ body[data-view=lesson] header.top{display:none}
 @media(max-width:600px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.next{grid-template-columns:minmax(0,1fr);gap:16px}.next .tzg{width:96px}.node{transform:translateX(calc(var(--o)*.6px))}.wgrid{grid-template-columns:minmax(0,1fr)}.opt{font-size:16px}.stat .lbl{display:none}}
 @media(prefers-reduced-motion:reduce){.seal.cur,.bigseal{animation:none}.prog i{transition:none}}
 </style>
+<link rel="stylesheet" href="feed/feed.css">
 </head>
-<body data-view="home">
+<body data-view="feed">
 <header class="top"><div class="wrap bar" id="hdr"><button class="brand" data-act="home"><span class="chop h">汉</span>Hanzi Path</button></div></header>
 <main id="app"><div class="wrap"><p class="mute">Loading your course…</p></div></main>
+<nav class="tabs" id="tabs" aria-label="Main"></nav>
+<script src="feed/dict.js"></script>
+<script src="feed/clips.js"></script>
+<script src="feed/art.js"></script>
+<script src="feed/feed.js"></script>
 <script>
 {
 /* ---------- course content (HSK 1 starter) ---------- */
@@ -250,13 +256,21 @@ const IV=[0,1,2,4,7,15,30];
 /* ---------- state ---------- */
 const K='hanzi-path-v1';
 const today=()=>{const n=new Date();return Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)};
-const fresh=()=>({xp:0,goal:30,days:{},words:{},done:{},py:true,ts:0});
+const fresh=()=>({xp:0,goal:30,days:{},words:{},done:{},py:true,ts:0,saved:{},know:{},marks:{},seen:{},fs:{size:1,en:true,rate:1,mute:false}});
 const fix=d=>{const p=fresh();if(d&&typeof d==='object'){p.xp=+d.xp||0;p.goal=+d.goal||30;p.py=d.py!==false;p.ts=+d.ts||0;
  for(const[k,v]of Object.entries(d.days||{}))p.days[k]=+v||0;
- for(const[k,v]of Object.entries(d.words||{}))if(BY[k]&&!BY[k].x&&v)p.words[k]={b:+v.b||0,d:+v.d||0,n:+v.n||0,x:+v.x||0,l:+v.l||0};
- for(const k of Object.keys(d.done||{}))if(LESSONS.some(l=>l.id===k))p.done[k]=1}return p};
+ for(const[k,v]of Object.entries(d.words||{}))if((BY[k]&&!BY[k].x||F.DICT[k])&&v)p.words[k]={b:+v.b||0,d:+v.d||0,n:+v.n||0,x:+v.x||0,l:+v.l||0};
+ for(const k of Object.keys(d.done||{}))if(LESSONS.some(l=>l.id===k))p.done[k]=1;
+ for(const[k,v]of Object.entries(d.saved||{}))if(F.DICT[k]&&p.words[k]&&F.byId[v?.c]?.L[v.l])p.saved[k]={c:v.c,l:+v.l,...(v.f?{f:1}:{})};
+ for(const k of Object.keys(d.know||{}))if(F.DICT[k])p.know[k]=1;
+ for(const k of Object.keys(d.marks||{}))if(F.byId[k])p.marks[k]=1;
+ for(const[k,v]of Object.entries(d.seen||{}))if(F.byId[k])p.seen[k]=+v||0;
+ const f=d.fs||{};p.fs={size:[0,1,2].includes(f.size)?f.size:1,en:f.en!==false,rate:[.5,.75,1,1.25].includes(f.rate)?f.rate:1,mute:!!f.mute}}return p};
+/* ---------- Watch feed and flashcards live in feed/ ---------- */
+const F=HPFeed({P:()=>P,save:()=>save(),grade:(w,ok)=>grade(w,ok),speak:t=>speak(t),stop(){try{speechSynthesis.cancel()}catch(e){}try{tts?.stop()}catch(e){}},
+ voice:()=>zh,tts:()=>tts,audioOK:()=>audioOK(),py,today,award(n){P.xp+=n;const t=today();P.days[t]=(P.days[t]||0)+n;save()},go:v=>go(v),badge:()=>tabs()});
 let P=fresh();try{P=fix(JSON.parse(localStorage.getItem(K)))}catch(e){}
-let view='home',S=null,W={i:0,ghost:true,strokes:[]},ref=null,syncing=false,again=false,sync='Progress is saved on this device.';
+let view='feed',S=null,W={i:0,ghost:true,strokes:[]},ref=null,syncing=false,again=false,sync='Progress is saved on this device.';
 const $=s=>document.querySelector(s);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.random()*a.length|0];
@@ -344,6 +358,9 @@ function header(){const g=P.days[today()]||0,f=Math.min(1,g/P.goal),C=2*Math.PI*
  $('#hdr').innerHTML=`<button class="brand" data-act="home"><span class="chop h">汉</span>Hanzi Path</button>
  <span class="stat" title="Day streak">${I.fire}${streak()}<span class="lbl">&nbsp;${streak()===1?'day':'days'}</span></span>
  <span class="stat" title="Daily goal"><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" stroke="var(--line)"/><circle cx="18" cy="18" r="14" stroke="var(--jade)" stroke-dasharray="${f*C} ${C}" transform="rotate(-90 18 18)" stroke-linecap="round"/></svg>${g}/${P.goal}<span class="lbl">&nbsp;XP</span></span>`}
+const TI={feed:'<rect x="4" y="3" width="16" height="18" rx="4"/><path d="M10 8.5l5.5 3.5-5.5 3.5z" fill="currentColor"/>',home:'<path d="M4 5c3-1 6-1 8 1v14c-2-2-5-2-8-1zM20 5c-3-1-6-1-8 1v14c2-2 5-2 8-1z"/>',cards:'<rect x="3.5" y="7.5" width="13" height="13" rx="3"/><path d="M8 4h9.5A3 3 0 0 1 20.5 7v9.5"/>'};
+function tabs(){const on=view==='words'||view==='write'?'home':view,d=F.due().length;
+ $('#tabs').innerHTML=[['feed','Watch'],['home','Course'],['cards','Cards']].map(([v,t])=>`<button data-act="${v}" ${v===on?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TI[v]}</svg>${t}${v==='cards'&&d?`<em aria-label="${d} due">${d}</em>`:''}</button>`).join('')}
 function home(){const ni=LESSONS.findIndex(l=>!P.done[l.id]),L=LESSONS[ni],due=dueW().length,kn=known().length;
  const OFF=[0,52,78,52,0,-52,-78,-52];let k=0;
  const hero=L?`<section class="next">${tzg(L.ws[0].cn[0])}<div><small>Unit ${L.u+1} · Lesson ${L.li+1} of ${LESSONS.filter(x=>x.u===L.u).length}</small><h2>${UNITS[L.u].t}</h2><p class="h">${L.ws.map(w=>w.cn).join(' · ')}</p><button class="btn" data-act="start" data-i="${ni}">${ni===0?'Start your first lesson':'Continue'}</button></div></section>`
@@ -406,14 +423,16 @@ function pad(){const c=$('#pad');if(!c)return;const g=c.getContext('2d');
  c.onpointermove=e=>{if(cur){cur.push(pt(e));redraw()}};
  c.onpointerup=c.onpointercancel=()=>{cur=null};
  if(padRO)padRO.disconnect();padRO=new ResizeObserver(size);padRO.observe(c)}
-function render(){document.body.dataset.view=view;header();
- $('#app').innerHTML=view==='lesson'?lesson():view==='done'?done():view==='words'?words():view==='write'?write():home();
+const FV=['feed','cards','flash'];
+function render(){document.body.dataset.view=view;header();tabs();F.leave();
+ $('#app').innerHTML=FV.includes(view)?F.html(view):view==='lesson'?lesson():view==='done'?done():view==='words'?words():view==='write'?write():home();
+ if(FV.includes(view))F.mount(view);
  if(view==='write')pad();else if(padRO){padRO.disconnect();padRO=null}
  if(view==='lesson'&&S.q[S.i].t==='type'&&S.state==='ask'){const t=$('#ty');t.focus();t.setSelectionRange(t.value.length,t.value.length)}}
 function go(v){view=v;render();scrollTo(0,0)}
 
 /* ---------- events ---------- */
-function act(a,i,b){const e=S&&S.q[S.i];
+function act(a,i,b){if(F.act(a,b))return;const e=S&&S.q[S.i];
  switch(a){case'home':go('home');break;case'words':go('words');break;case'write':W.strokes=[];go('write');break;
  case'start':startLesson(i);scrollTo(0,0);break;case'review':startReview();scrollTo(0,0);break;case'tones':startTones();scrollTo(0,0);break;
  case'say':speak(b.dataset.t);break;case'slow':speak(b.dataset.t,1);break;
@@ -448,7 +467,7 @@ async function remote(){try{if(!window.claude?.use)return;
  let d=await r.get();if(d&&typeof d.data==='function')d=d.data();else if(d&&d.data&&!d.words)d=d.data;
  ref=r;sync='Progress syncs to your Claude account.';
  if(d&&d.words&&(+d.ts||0)>P.ts){P=fix(d);try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}}else if(P.ts)push();
- if(view!=='lesson')render();else header()}catch(e){}}
+ if(['lesson','feed','flash'].includes(view)){header();tabs()}else render()}catch(e){}}
 function start(d){if(d&&d.P)P=fix(d.P);render();remote()}
 window.claude?.hot?.snapshot?.(()=>({P}));
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{});
