@@ -137,7 +137,215 @@ window.HP_WORDS = `你好|ni3 hao3|phrase|hello|1||老师，你好！|Hello, tea
 睡觉|shui4 jiao4|verb|to sleep, to go to bed|1|2|我十点睡觉。|I go to bed at ten.
 加油|jia1 you2|phrase|go for it!, come on! (literally "add fuel")|4|2|你可以的，加油！|You can do it, come on!
 坐|zuo4|verb|to take (a bus, train); to sit|1|3|请坐。|Please sit down.
-地铁|di4 tie3|noun|metro, underground|2|1|地铁站在哪儿？|Where's the metro station?`;
+地铁|di4 tie3|noun|metro, underground|2|1|地铁站在哪儿？|Where's the metro station?
+一起|yi1 qi3|adverb|together|2|3|我们一起去吧。|Let's go together.
+慢慢|man4 man4|adverb|slowly, taking your time||2|慢慢吃，别着急。|Eat slowly, no rush.
+来|lai2|verb|to come|1|3|你来我家吧。|Come to my place.
+安安|an1 an1|name|An An (a girl's name)|||安安是我的朋友。|An An is my friend.
+越南人|yue4 nan2 ren2|noun|Vietnamese person|||他是越南人。|He's Vietnamese.
+今年|jin1 nian2|noun|this year|1|2|我今年想学中文。|I want to learn Chinese this year.
+二十|er4 shi2|number|twenty|||我有二十本书。|I have twenty books.
+岁|sui4|counter|years old|1|3|我弟弟六岁。|My little brother is six.
+学生|xue2 sheng5|noun|student|1|2|他们都是学生。|They're all students.
+学|xue2|verb|to learn, to study|1|2|你想学什么？|What do you want to learn?
+中文|zhong1 wen2|noun|Chinese (language)|1|1|你会说中文吗？|Can you speak Chinese?
+有一点|you3 yi4 dian3|phrase|a bit, a little|||今天有一点冷。|It's a bit cold today.
+难|nan2|adjective|difficult|3|2|这个字很难写。|This character is hard to write.
+但是|dan4 shi4|conjunction|but|2|3|我想去，但是没有时间。|I want to go, but I don't have time.
+觉得|jue2 de5|verb|to think, to feel|1|3|你觉得怎么样？|What do you think?
+有意思|you3 yi4 si5|adjective|interesting|2|1|这本书很有意思。|This book is interesting.
+每天|mei3 tian1|adverb|every day|||我每天喝茶。|I drink tea every day.
+一点|yi4 dian3|phrase|a little|||我会说一点中文。|I can speak a little Chinese.
+早上|zao3 shang5|noun|(early) morning|1|2|早上我喝咖啡。|I drink coffee in the morning.
+读|du2|verb|to read (aloud); to study|1|2|请跟我读。|Please read after me.
+课文|ke4 wen2|noun|text in a textbook|3|1|今天的课文很短。|Today's text is short.
+下午|xia4 wu3|noun|afternoon|1|2|下午我有课。|I have class in the afternoon.
+写|xie3|verb|to write|1|3|请写你的名字。|Please write your name.
+汉字|han4 zi4|noun|Chinese character|1|1|我会写十个汉字。|I can write ten characters.
+晚上|wan3 shang5|noun|evening, night|1|2|晚上你在家吗？|Are you home this evening?
+听|ting1|verb|to listen, to hear|1|3|你听，下雨了。|Listen, it's raining.
+歌|ge1|noun|song|1|2|这首歌很好听。|This song sounds great.
+看|kan4|verb|to look, to watch, to read|1|3|你在看什么？|What are you looking at?
+视频|shi4 pin2|noun|video|4|1|这个视频很有意思。|This video is interesting.
+现在|xian4 zai4|noun|now|1|3|现在几点？|What time is it now?
+得|de5|particle|links a verb to how it's done|2|3|他跑得很快。|He runs fast.
+慢|man4|adjective|slow|2|2|你说得太慢了。|You speak too slowly.
+会|hui4|verb|can (a learned skill); will|1|3|你会做饭吗？|Can you cook?
+开心|kai1 xin1|adjective|happy|3|2|今天我很开心。|I'm happy today.
+交|jiao1|verb|to make (friends); to hand in|4|2|我想交新朋友。|I want to make new friends.
+中国|zhong1 guo2|noun|China|1|2|我想去中国。|I want to go to China.
+有|you3|verb|to have; there is|1|3|你有时间吗？|Do you have time?
+天|tian1|noun|day|1|3|我在北京住了三天。|I stayed in Beijing for three days.
+去|qu4|verb|to go|1|3|你去哪儿？|Where are you going?
+旅游|lv3 you2|verb|to travel (as a tourist)|2|1|他喜欢去国外旅游。|He likes travelling abroad.
+和|he2|conjunction|and; with|1|3|我和他是朋友。|He and I are friends.
+容易|rong2 yi4|adjective|easy|3|2|这个问题很容易。|This question is easy.
+怕|pa4|verb|to be afraid of|3|2|你怕狗吗？|Are you afraid of dogs?
+都|dou1|adverb|all, both|1|3|他们都是老师。|They're all teachers.
+努力|nu3 li4|adjective|hard-working|3|2|她学习很努力。|She studies hard.
+相信|xiang1 xin4|verb|to believe|3|3|我相信你。|I believe you.
+一定|yi2 ding4|adverb|definitely|3|3|明天我一定来。|I'll definitely come tomorrow.
+越来越|yue4 lai2 yue4|adverb|more and more||2|天气越来越冷。|It's getting colder and colder.
+四|si4|number|four|1|3|我家有四个人。|There are four of us at home.
+口|kou3|counter|counter for people in a family; mouth|1|2|你家有几口人？|How many people are in your family?
+人|ren2|noun|person, people|1|3|那个人是谁？|Who is that person?
+爸爸|ba4 ba5|noun|dad|1|2|我爸爸很高。|My dad is tall.
+哥哥|ge1 ge5|noun|older brother|1|2|我哥哥在北京。|My older brother is in Beijing.
+老师|lao3 shi1|noun|teacher|1|2|王老师很好。|Teacher Wang is nice.
+他|ta1|pronoun|he, him|1|3|他是谁？|Who is he?
+教|jiao1|verb|to teach|2|2|谁教你中文？|Who teaches you Chinese?
+数学|shu4 xue2|noun|maths|3|1|我不喜欢数学。|I don't like maths.
+她|ta1|pronoun|she, her|1|3|她叫什么名字？|What's her name?
+英语|ying1 yu3|noun|English (language)||1|他会说英语。|He can speak English.
+医生|yi1 sheng1|noun|doctor|1|2|我妈妈是医生。|My mum is a doctor.
+医院|yi1 yuan4|noun|hospital|1|2|医院在哪儿？|Where's the hospital?
+工作|gong1 zuo4|verb|to work; job|1|3|你在哪儿工作？|Where do you work?
+大学|da4 xue2|noun|university|1|2|这个大学很有名。|This university is famous.
+学习|xue2 xi2|verb|to study|1|2|我在家学习。|I study at home.
+七|qi1|number|seven|1|2|现在七点。|It's seven o'clock.
+学校|xue2 xiao4|noun|school|1|3|学校很大。|The school is big.
+六|liu4|number|six|1|2|我六点下班。|I finish work at six.
+住|zhu4|verb|to live, to stay|1|3|你住在哪儿？|Where do you live?
+每个|mei3 ge4|phrase|every, each|||每个人都喜欢他。|Everyone likes him.
+周末|zhou1 mo4|noun|weekend|3|2|周末你做什么？|What do you do at the weekend?
+时候|shi2 hou5|noun|time, moment (when)|1|3|你什么时候来？|When are you coming?
+一家人|yi4 jia1 ren2|noun|the whole family||1|我们是一家人。|We're one family.
+常常|chang2 chang2|adverb|often|3|1|他常常迟到。|He's often late.
+电视|dian4 shi4|noun|television|1|2|我在看电视。|I'm watching TV.
+聊天|liao2 tian1|verb|to chat||1|我喜欢和她聊天。|I like chatting with her.
+对|dui4|preposition|to, towards; (adj.) correct|1|3|她对我很好。|She's good to me.
+有时候|you3 shi2 hou5|adverb|sometimes||2|有时候我不吃早饭。|Sometimes I skip breakfast.
+公园|gong1 yuan2|noun|park|3|1|公园里人很多。|There are lots of people in the park.
+散步|san4 bu4|verb|to go for a walk|4|1|我们去散步吧。|Let's go for a walk.
+很多|hen3 duo1|phrase|many, a lot|||我有很多朋友。|I have a lot of friends.
+花|hua1|noun|flower; (verb) to spend|2|3|这些花真漂亮。|These flowers are really pretty.
+树|shu4|noun|tree|3|2|这棵树很高。|This tree is tall.
+温暖|wen1 nuan3|adjective|warm|5|1|春天很温暖。|Spring is warm.
+家人|jia1 ren2|noun|family members|1|2|我想我的家人。|I miss my family.
+刷牙|shua1 ya2|verb|to brush your teeth||1|睡觉前要刷牙。|Brush your teeth before bed.
+洗脸|xi3 lian3|verb|to wash your face|||我用冷水洗脸。|I wash my face with cold water.
+然后|ran2 hou4|conjunction|then, after that|3|3|先吃饭，然后去看电影。|Eat first, then go to a film.
+早饭|zao3 fan4|noun|breakfast|1|1|你吃早饭了吗？|Have you had breakfast?
+面包|mian4 bao1|noun|bread|1|1|我买了一个面包。|I bought a loaf of bread.
+牛奶|niu2 nai3|noun|milk|1|1|孩子们爱喝牛奶。|Children love drinking milk.
+上午|shang4 wu3|noun|morning (before noon)|1|1|上午我很忙。|I'm busy in the morning.
+课|ke4|noun|class, lesson|1|2|今天没有课。|There's no class today.
+忙|mang2|adjective|busy|1|2|你最近忙吗？|Have you been busy lately?
+中午|zhong1 wu3|noun|noon, midday|1|1|中午一起吃饭吧。|Let's have lunch together.
+食堂|shi2 tang2|noun|canteen|4|1|食堂的菜不贵。|The canteen's food isn't expensive.
+饭|fan4|noun|meal; cooked rice|1|2|饭做好了。|The meal is ready.
+半|ban4|number|half|1|2|现在两点半。|It's half past two.
+下课|xia4 ke4|verb|to finish class|1|1|几点下课？|What time does class finish?
+以后|yi3 hou4|noun|after; later|3|3|下班以后我去跑步。|After work I go running.
+回|hui2|verb|to go back|1|3|我明天回北京。|I'm going back to Beijing tomorrow.
+宿舍|su4 she4|noun|dormitory|5|1|我的宿舍很小。|My dorm is small.
+晚饭|wan3 fan4|noun|dinner|1|1|晚饭吃什么？|What's for dinner?
+看看|kan4 kan5|verb|to have a look|||给我看看。|Let me have a look.
+书|shu1|noun|book|1|2|这本书是谁的？|Whose book is this?
+听听|ting1 ting5|verb|to have a listen|||你听听这首歌。|Have a listen to this song.
+音乐|yin1 yue4|noun|music|3|2|你喜欢什么音乐？|What music do you like?
+十一|shi2 yi1|number|eleven|||我十一点睡觉。|I go to bed at eleven.
+生活|sheng1 huo2|noun|life; to live|3|3|我喜欢这里的生活。|I like life here.
+事|shi4|noun|matter, thing to do|1|3|你有什么事？|What's the matter?
+过|guo4|verb|to pass (time), to spend|2|3|你周末过得好吗？|Did you have a good weekend?
+几|ji3|number|how many; a few|1|3|你几岁？|How old are you?
+房间|fang2 jian1|noun|room|1|2|这个房间很大。|This room is big.
+干净|gan1 jing4|adjective|clean|3|1|衣服洗干净了。|The clothes are clean now.
+张|zhang1|counter|counter for flat things|3|3|我买两张票。|I'll buy two tickets.
+床|chuang2|noun|bed|2|2|他还在床上。|He's still in bed.
+桌子|zhuo1 zi5|noun|table, desk|1|1|桌子上有一杯水。|There's a glass of water on the table.
+把|ba3|counter|counter for things with handles|3|3|我有一把伞。|I have an umbrella.
+椅子|yi3 zi5|noun|chair|1|1|请坐这把椅子。|Please sit on this chair.
+还|hai2|adverb|also; still|1|3|你还要什么？|What else would you like?
+台|tai2|counter|counter for machines|4|2|他买了一台电视。|He bought a TV.
+电脑|dian4 nao3|noun|computer|1|2|我的电脑坏了。|My computer is broken.
+前|qian2|noun|front, before|1|3|他站在门前。|He's standing in front of the door.
+窗户|chuang1 hu5|noun|window|4|1|请打开窗户。|Please open the window.
+阳光|yang2 guang1|noun|sunlight|4|1|今天阳光很好。|The sunshine is lovely today.
+从|cong2|preposition|from|2|3|我从中国来。|I come from China.
+照|zhao4|verb|to shine on; to take (a photo)|3|2|太阳照在水上。|The sun shines on the water.
+进来|jin4 lai5|verb|to come in|2|2|请进来。|Please come in.
+亮|liang4|adjective|bright|4|2|天亮了。|It's light outside.
+看到|kan4 dao4|verb|to see||3|我看到他了。|I saw him.
+外面|wai4 mian4|noun|outside|2|2|外面很冷。|It's cold outside.
+衣柜|yi1 gui4|noun|wardrobe|||衣柜里没有衣服。|There are no clothes in the wardrobe.
+放|fang4|verb|to put|3|3|把书放在这儿。|Put the book here.
+着|zhe5|particle|shows a state is continuing|2|3|门开着。|The door is open.
+衣服|yi1 fu5|noun|clothes|1|2|这件衣服很好看。|This piece of clothing looks nice.
+作业|zuo4 ye4|noun|homework|3|1|你写作业了吗？|Have you done your homework?
+或者|huo4 zhe3|conjunction|or (in statements)|3|3|喝茶或者咖啡都可以。|Tea or coffee, either is fine.
+躺|tang3|verb|to lie down|4|2|他躺在草地上。|He's lying on the grass.
+虽然|sui1 ran2|conjunction|although|2|3|虽然很累，但是很开心。|Although tired, I'm happy.
+它|ta1|pronoun|it|1|3|它是我的猫。|It's my cat.
+这里|zhe4 li3|pronoun|here|1|3|这里可以坐吗？|Can I sit here?
+舒服|shu1 fu5|adjective|comfortable|2|1|这张床很舒服。|This bed is comfortable.
+地方|di4 fang5|noun|place|3|3|这个地方真美。|This place is beautiful.
+只|zhi1|counter|counter for many animals|1|3|那里有三只鸟。|There are three birds over there.
+小猫|xiao3 mao1|noun|little cat, kitten|||小猫在睡觉。|The kitten is sleeping.
+小花|xiao3 hua1|name|Xiaohua, "Little Flower" (a cat)|||小花是一只猫。|Xiaohua is a cat.
+可爱|ke3 ai4|adjective|cute|3|2|你的狗真可爱。|Your dog is really cute.
+聪明|cong1 ming5|adjective|clever|3|2|这个孩子很聪明。|This child is clever.
+东西|dong1 xi5|noun|thing, stuff|1|3|这是什么东西？|What is this thing?
+喵喵|miao1 miao1|sound|miaow|||猫会喵喵叫。|Cats go "miaow".
+旁边|pang2 bian1|noun|beside, next to|2|2|银行在学校旁边。|The bank is next to the school.
+安静|an1 jing4|adjective|quiet|3|1|请安静一点儿。|Please be a bit quieter.
+完|wan2|verb|to finish|2|3|我吃完了。|I've finished eating.
+玩|wan2|verb|to play, to have fun|1|3|孩子们在外面玩。|The children are playing outside.
+小球|xiao3 qiu2|noun|little ball|||狗在追小球。|The dog is chasing a little ball.
+窗边|chuang1 bian1|noun|by the window|||他喜欢坐在窗边。|He likes sitting by the window.
+鸟|niao3|noun|bird|2|2|树上有一只鸟。|There's a bird in the tree.
+久|jiu3|adjective|long (time)|3|2|好久不见！|Long time no see!
+脚边|jiao3 bian1|noun|by someone's feet|||狗睡在我脚边。|The dog is asleep by my feet.
+陪|pei2|verb|to keep someone company|4|2|我陪你去吧。|I'll go with you.
+宠物|chong3 wu4|noun|pet|5|1|你家有宠物吗？|Do you have a pet at home?
+市场|shi4 chang3|noun|market|4|2|市场几点开门？|What time does the market open?
+热闹|re4 nao5|adjective|lively, bustling|4|1|春节很热闹。|Chinese New Year is lively.
+卖|mai4|verb|to sell|1|2|这里卖水吗？|Do you sell water here?
+菜|cai4|noun|vegetable; dish|1|2|你想吃什么菜？|What dish would you like?
+水果|shui3 guo3|noun|fruit|1|1|我每天吃水果。|I eat fruit every day.
+青菜|qing1 cai4|noun|leafy greens|||多吃青菜。|Eat more greens.
+西红柿|xi1 hong2 shi4|noun|tomato|4|1|我喜欢吃西红柿。|I like tomatoes.
+鸡蛋|ji1 dan4|noun|egg|1|1|我买十个鸡蛋。|I'll buy ten eggs.
+香蕉|xiang1 jiao1|noun|banana|3|1|猴子爱吃香蕉。|Monkeys love bananas.
+所以|suo3 yi3|conjunction|so, therefore|2|3|我饿了，所以想吃饭。|I'm hungry, so I want to eat.
+一些|yi4 xie1|phrase|some|1|3|我买了一些书。|I bought some books.
+最后|zui4 hou4|noun|finally; last|3|3|最后他走了。|In the end he left.
+新鲜|xin1 xian1|adjective|fresh|3|1|这里的空气很新鲜。|The air here is fresh.
+条|tiao2|counter|counter for long things|2|3|这条路很长。|This road is long.
+阿姨|a1 yi2|noun|auntie (friendly word for an older woman)|3|1|阿姨，你好！|Hello, auntie!
+帮|bang1|verb|to help|2|3|你能帮我吗？|Can you help me?
+选|xuan3|verb|to choose|3|2|你选哪个？|Which do you choose?
+告诉|gao4 su5|verb|to tell|2|3|请告诉我。|Please tell me.
+怎么|zen3 me5|pronoun|how|1|3|这个怎么说？|How do you say this?
+做|zuo4|verb|to do, to make|1|3|你在做什么？|What are you doing?
+超市|chao1 shi4|noun|supermarket|1|1|超市在前面。|The supermarket is just ahead.
+而且|er2 qie3|conjunction|and also, moreover|3|3|这个便宜，而且好用。|This is cheap, and works well too.
+快乐|kuai4 le4|adjective|happy|2|2|生日快乐！|Happy birthday!
+二|er4|number|two|1|2|今天是二月二号。|Today is the second of February.
+三|san1|number|three|1|3|我有三个苹果。|I have three apples.
+九|jiu3|number|nine|1|1|商店九点开门。|The shop opens at nine.
+数|shu3|verb|to count|4|2|你数一下有几个。|Count how many there are.
+弟弟|di4 di5|noun|younger brother|1|1|我弟弟是学生。|My younger brother is a student.
+老板|lao3 ban3|noun|boss, shop owner|5|2|老板，来一碗面！|Boss, a bowl of noodles please!
+两|liang3|number|two (of something)|1|3|我要两杯咖啡。|I'd like two coffees.
+爷爷|ye2 ye5|noun|grandpa (father's father)|2|1|爷爷在看电视。|Grandpa is watching TV.
+奶奶|nai3 nai5|noun|grandma (father's mother)|2|1|奶奶做饭很好吃。|Grandma's cooking is tasty.
+上海|shang4 hai3|name|Shanghai|||他在上海工作。|He works in Shanghai.
+电影|dian4 ying3|noun|film, movie|1|2|我们去看电影吧。|Let's go to see a film.
+小狗|xiao3 gou3|noun|puppy, little dog|||小狗跑得很快。|The puppy runs fast.
+公斤|gong1 jin1|counter|kilogram|3|1|我买一公斤苹果。|I'll buy a kilo of apples.
+元|yuan2|counter|yuan (Chinese currency, formal)|1|2|这本书二十元。|This book is twenty yuan.
+不客气|bu2 ke4 qi5|phrase|you're welcome|1|1|不客气，再见！|You're welcome, goodbye!
+晚安|wan3 an1|phrase|good night|4|2|晚安，妈妈。|Good night, Mum.
+再见|zai4 jian4|phrase|goodbye|1|1|老师，再见！|Goodbye, teacher!
+您|nin2|pronoun|you (polite)|1|3|您好！|Hello! (polite)
+冰|bing1|noun|ice|3|1|我不要冰。|No ice for me.
+如果|ru2 guo3|conjunction|if|3|3|如果下雨，我就不去。|If it rains, I won't go.
+哪个|na3 ge4|pronoun|which|1||你喜欢哪个？|Which one do you like?
+城市|cheng2 shi4|noun|city|3|2|这个城市很大。|This city is big.
+北京|bei3 jing1|name|Beijing||1|北京的冬天很冷。|Winter in Beijing is cold.
+西安|xi1 an1|name|Xi'an|||我想去西安。|I want to go to Xi'an.
+海鲜|hai3 xian1|noun|seafood|5|1|我不吃海鲜。|I don't eat seafood.`;
 window.HP_CHARS = `你|ni3|you
 好|hao3|good
 什|shen2|what
@@ -239,4 +447,165 @@ window.HP_CHARS = `你|ni3|you
 加|jia1|to add
 油|you2|oil, fuel
 地|di4|ground
-铁|tie3|iron`;
+铁|tie3|iron
+慢|man4|slow
+安|an1|peace, calm
+越|yue4|to exceed; the more
+南|nan2|south
+人|ren2|person
+年|nian2|year
+二|er4|two
+十|shi2|ten
+学|xue2|to learn
+生|sheng1|to be born; student
+中|zhong1|middle; China
+文|wen2|writing, language
+有|you3|to have
+但|dan4|but
+得|de2|to get (de: links a verb)
+意|yi4|meaning, idea
+思|si1|to think
+每|mei3|every
+早|zao3|early
+上|shang4|up, on
+课|ke4|lesson
+午|wu3|noon
+汉|han4|Han, Chinese
+视|shi4|to look at
+频|pin2|frequency
+现|xian4|to appear; now
+在|zai4|to be at
+开|kai1|to open
+心|xin1|heart
+国|guo2|country
+旅|lv3|trip
+容|rong2|to contain; to allow
+易|yi4|easy
+努|nu3|to exert
+力|li4|strength
+相|xiang1|each other
+信|xin4|to trust; letter
+定|ding4|fixed, certain
+来|lai2|to come
+爸|ba4|dad
+哥|ge1|older brother
+老|lao3|old
+师|shi1|teacher, master
+数|shu4|number (shǔ: to count)
+英|ying1|hero; English
+语|yu3|language
+医|yi1|medicine
+院|yuan4|courtyard, institution
+工|gong1|work
+作|zuo4|to do, to make
+大|da4|big
+习|xi2|to practise
+校|xiao4|school
+周|zhou1|week; circle
+末|mo4|end
+时|shi2|time
+候|hou4|to wait; time
+常|chang2|often
+聊|liao2|to chat
+公|gong1|public
+园|yuan2|garden
+散|san4|to scatter
+步|bu4|step
+很|hen3|very
+温|wen1|warm
+暖|nuan3|warm
+刷|shua1|to brush
+牙|ya2|tooth
+洗|xi3|to wash
+脸|lian3|face
+然|ran2|so, like that
+后|hou4|after, behind
+包|bao1|to wrap; bag
+牛|niu2|cow
+食|shi2|food
+堂|tang2|hall
+宿|su4|to stay overnight
+舍|she4|lodging
+看|kan4|to look
+听|ting1|to listen
+音|yin1|sound
+乐|yue4|music (lè: happy)
+活|huo2|to live
+房|fang2|house, room
+间|jian1|room; between
+干|gan1|dry
+净|jing4|clean
+桌|zhuo1|table
+子|zi5|noun ending (zǐ: child)
+椅|yi3|chair
+脑|nao3|brain
+窗|chuang1|window
+户|hu4|door, household
+阳|yang2|sun
+光|guang1|light
+外|wai4|outside
+衣|yi1|clothing
+柜|gui4|cabinet
+服|fu2|clothes
+业|ye4|work, trade
+或|huo4|or
+者|zhe3|one who
+虽|sui1|although
+里|li3|inside
+舒|shu1|to stretch, relax
+猫|mao1|cat
+花|hua1|flower
+爱|ai4|to love
+聪|cong1|sharp-eared, clever
+东|dong1|east
+西|xi1|west
+喵|miao1|miaow
+旁|pang2|side
+边|bian1|edge, side
+静|jing4|quiet
+球|qiu2|ball
+脚|jiao3|foot
+宠|chong3|to pamper
+物|wu4|thing
+市|shi4|market; city
+场|chang3|field, open place
+热|re4|hot
+闹|nao4|noisy
+水|shui3|water
+青|qing1|green-blue
+菜|cai4|vegetable; dish
+红|hong2|red
+柿|shi4|persimmon
+鸡|ji1|chicken
+蛋|dan4|egg
+香|xiang1|fragrant
+蕉|jiao1|banana
+所|suo3|place; that which
+些|xie1|some
+最|zui4|most
+新|xin1|new
+鲜|xian1|fresh
+阿|a1|prefix for family names
+姨|yi2|aunt
+告|gao4|to tell
+诉|su4|to tell
+怎|zen3|how
+超|chao1|to exceed
+而|er2|and, yet
+且|qie3|moreover
+快|kuai4|fast; happy
+弟|di4|younger brother
+板|ban3|board
+爷|ye2|grandfather
+海|hai3|sea
+影|ying3|shadow; film
+狗|gou3|dog
+斤|jin1|half a kilo
+客|ke4|guest
+气|qi4|air; manner
+再|zai4|again
+如|ru2|as, if
+哪|na3|which
+城|cheng2|city; wall
+北|bei3|north
+京|jing1|capital`;

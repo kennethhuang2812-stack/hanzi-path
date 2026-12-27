@@ -90,6 +90,17 @@ body[data-view=feed] .tabs button{color:#a89f99}body[data-view=feed] .tabs [aria
 .tr{padding-top:7px;font-size:16px;line-height:1.35;color:#f1e8e2}
 .segs{display:flex;gap:4px;margin-top:12px}.segs i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28)}.segs .on{background:#fff}
 
+/* YouTube videos: the player on top, uncovered; everything else below it */
+.slide.tube{display:flex;flex-direction:column;padding-top:calc(78px + env(safe-area-inset-top,0px))}
+.tube .pic{position:relative;inset:auto;flex:none}.tv{position:relative;aspect-ratio:16/9;min-height:200px;width:100%;background:#000}.tv img,.still img{display:block;width:100%;height:100%;object-fit:cover}.yt,.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tube .low{position:relative;inset:auto;flex:1;min-height:0;display:flex;flex-direction:column;padding-top:10px;pointer-events:auto}
+.tnote:empty{display:none}.tnote{margin-bottom:8px;font-weight:600;font-size:15px;color:#ffe3c2}.tnote button{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#fff;color:#1b1a19;font-weight:800;cursor:pointer}
+.tube .fhead{padding:0;background:none}.tube .rail{display:flex;align-items:center;width:auto;margin:6px 0 4px -8px}.tube .rail button{background:none}.rail a{margin-left:auto;padding:12px 0;color:#d8cdc6;font-size:13px;line-height:1.3;text-align:right}
+.listen{margin:4px 0 6px;font-weight:600;font-size:15px;color:#d8cdc6}
+.tube .cap{flex:1;min-height:0;justify-content:flex-start;overflow-y:auto;scrollbar-width:none;--z:25px}.tube .cap[data-size="0"]{--z:21px}.tube .cap[data-size="2"]{--z:32px}
+.tube .wcard{left:12px;right:12px;bottom:12px;max-height:calc(100% - 16px)}.tube .nub{display:none}.tube .fmenu{right:12px;bottom:12px}
+.tubed .snd span{display:none}.tubed .toast{pointer-events:none;top:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+
 /* ---------- word card ---------- */
 .wcard{position:absolute;left:12px;right:68px;z-index:2;display:flex;flex-direction:column;padding:16px 16px 14px;border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 10px 34px rgba(0,0,0,.42);animation:rise .16s ease-out}
 @keyframes rise{from{opacity:0;translate:0 10px}}
@@ -127,8 +138,8 @@ body[data-view=flash] .foot .wrap{max-width:480px;flex-wrap:nowrap}body[data-vie
 @media(max-height:640px){[data-view=feed]:has(.wcard) .top2{visibility:hidden}.rail{gap:3px;width:auto;grid-template-columns:44px 44px}.rail button{width:44px;height:44px}.fhead{max-width:170px}.cap{min-height:104px}}
 
 /* ---------- explore ---------- */
-.explore{padding-top:16px}.levels{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.levels button{min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:22px;background:none;font-weight:600;cursor:pointer}.levels [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.explore .marks{padding-bottom:28px}.explore .marks button{position:relative}.explore .still{height:200px}.explore .marks .lev,.seen{position:absolute;top:10px;left:10px;color:#fff}.seen{left:auto;right:10px;width:28px;height:28px;padding:4px;border-radius:50%;background:#0b7a4f}.seen svg{display:block;width:20px;height:20px}.none{grid-column:1/-1}
+.explore{padding-top:16px}.levels{display:flex;gap:8px;margin:12px -16px 18px;padding:0 16px;overflow-x:auto;scrollbar-width:none}.levels::-webkit-scrollbar{display:none}.levels button{flex:none;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:22px;background:none;font-weight:600;cursor:pointer}.levels [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.kinds{margin-bottom:0}.explore .marks{padding-bottom:28px}.explore .marks button{position:relative}.explore .still{height:200px}.explore .marks .lev,.seen{position:absolute;top:10px;left:10px;color:#fff}.seen{left:auto;right:10px;width:28px;height:28px;padding:4px;border-radius:50%;background:#0b7a4f}.seen svg{display:block;width:20px;height:20px}.none{grid-column:1/-1}
 
 /* ---------- speaking practice ---------- */
 .coach{display:flex;align-items:center;gap:14px;margin:18px 0 6px;padding:18px 18px 0;border-radius:22px;background:#17807b;color:#fff;overflow:hidden}.coach svg{flex:none;width:122px;align-self:flex-end;margin-bottom:-14px}.coach h1{margin:0 0 6px!important;font-size:27px!important}.coach p{margin:0 0 18px;line-height:1.4}

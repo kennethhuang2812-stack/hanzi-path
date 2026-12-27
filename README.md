@@ -1,6 +1,6 @@
 # Hanzi Path
 
-Learn Chinese by scrolling. Hanzi Path opens on an endless feed of short animated clips in Chinese: tap any word for its meaning, save it, and it becomes a flashcard. It runs on iPhone and installs from Safari.
+Learn Chinese by scrolling. Hanzi Path opens on an endless feed of short animated clips and real videos in Chinese: tap any word for its meaning, save it, and it becomes a flashcard. It runs on iPhone and installs from Safari.
 
 The **Course** tab covers the HSK 1 basics: 5 units, about 60 words, with short lessons, spaced review, tone drills and a handwriting pad. It works offline once installed.
 
@@ -26,7 +26,7 @@ Audio uses the iPhone's built-in Chinese voice. For a better one: **Settings →
 - **Cards**: saved words, due reviews and bookmarked clips. Each card shows the scene and sentence where you found the word.
 - Finishing a clip earns 2 XP, once a day per clip.
 
-- **Explore**: browse or search every clip by word or level.
+- **Explore**: browse or search every clip by word, level or kind (cartoons, stories, songs, real people).
 - **Minutes left**: tap it to set a daily goal of 5, 10, 20 or 30 minutes. Watching and speaking both count.
 
 ## Speak
@@ -38,6 +38,14 @@ Listening uses the browser's own speech recognition, which may send audio to the
 ### Adding clips
 
 Clips are scripts in `feed/clips.js`, acted out by the characters and sets in `feed/art.js` and spoken by the phone's Chinese voice. To add one, write its lines, add any new words to `feed/dict.js`, then run `node --test tests/*.test.mjs`, which names any word that is missing.
+
+### Adding YouTube videos
+
+Real videos are listed in `feed/videos.js` and play in YouTube's own player, so they need a connection and may show adverts. YouTube's rules don't allow anything drawn over the player, which is why captions and word cards sit below it.
+
+- Most videos list **words to listen for** (`hear`). Don't copy their scripts.
+- Only videos licensed **CC BY** ("Creative Commons Attribution" in the YouTube description) can have full tappable captions (`lines`). Keep the credit.
+- Owners can remove a video or stop it playing elsewhere at any time. The app then says so and you can swipe on.
 
 Filmed clips work too: the top of `feed/clips.js` shows how to point a clip at a video file with timed captions. Only use footage you have the rights to.
 
@@ -59,7 +67,7 @@ Type pinyin with tone numbers, for example `ni3hao3`. Use `v` for ü.
 ## Files
 
 - `index.html`: the app shell and the course
-- `feed/`: the Watch feed, word cards and flashcards
+- `feed/`: the Watch feed, its videos, word cards and flashcards
 - `manifest.webmanifest`, `icons/`: home-screen name and icon
 - `sw.js`: offline cache. **Change `VERSION` in it whenever you edit `index.html` or anything in `feed/`**, so installed phones pick up the update.
 
