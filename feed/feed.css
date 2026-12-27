@@ -143,7 +143,7 @@ body[data-view=flash] .foot .wrap{max-width:480px;flex-wrap:nowrap}body[data-vie
 
 /* ---------- explore ---------- */
 .explore{padding-top:16px}.levels{display:flex;gap:8px;margin:12px -16px 18px;padding:0 16px;overflow-x:auto;scrollbar-width:none}.levels::-webkit-scrollbar{display:none}.levels button{flex:none;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:22px;background:none;font-weight:600;cursor:pointer}.levels [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.kinds{margin-bottom:0}.explore .marks{padding-bottom:28px}.explore .marks button{position:relative}.explore .still{height:200px}.explore .marks .lev,.seen{position:absolute;top:10px;left:10px;color:#fff}.seen{left:auto;right:10px;width:28px;height:28px;padding:4px;border-radius:50%;background:#0b7a4f}.seen svg{display:block;width:20px;height:20px}.none{grid-column:1/-1}
+.kinds{margin-bottom:0}.explore .marks{padding-bottom:28px;align-items:start}.explore .marks button{position:relative}.explore .still{height:200px}.explore .marks .lev,.seen{position:absolute;top:10px;left:10px;color:#fff}.seen{left:auto;right:10px;width:28px;height:28px;padding:4px;border-radius:50%;background:#0b7a4f}.seen svg{display:block;width:20px;height:20px}.none{grid-column:1/-1}
 
 /* ---------- speaking practice ---------- */
 .coach{display:flex;align-items:center;gap:14px;margin:18px 0 6px;padding:18px 18px 0;border-radius:22px;background:#17807b;color:#fff;overflow:hidden}.coach svg{flex:none;width:122px;align-self:flex-end;margin-bottom:-14px}.coach h1{margin:0 0 6px!important;font-size:27px!important}.coach p{margin:0 0 18px;line-height:1.4}
