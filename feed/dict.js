@@ -345,7 +345,65 @@ window.HP_WORDS = `你好|ni3 hao3|phrase|hello|1||老师，你好！|Hello, tea
 城市|cheng2 shi4|noun|city|3|2|这个城市很大。|This city is big.
 北京|bei3 jing1|name|Beijing||1|北京的冬天很冷。|Winter in Beijing is cold.
 西安|xi1 an1|name|Xi'an|||我想去西安。|I want to go to Xi'an.
-海鲜|hai3 xian1|noun|seafood|5|1|我不吃海鲜。|I don't eat seafood.`;
+海鲜|hai3 xian1|noun|seafood|5|1|我不吃海鲜。|I don't eat seafood.
+困|kun4|adjective|sleepy|4|2|我很困，想睡觉。|I'm sleepy and want to go to bed.
+节|jie2|measure word|(for lessons and sections); also festival|3|2|今天我有三节课。|I have three lessons today.
+咖啡|ka1 fei1|noun|coffee|2|2|你要喝咖啡吗？|Would you like some coffee?
+度|du4|measure word|degree (temperature)|5|2|今天三十度。|It's thirty degrees today.
+苦|ku3|adjective|bitter|4|1|这个药很苦。|This medicine is bitter.
+哪里|na3 li3|pronoun|where|1|2|你住在哪里？|Where do you live?
+哪儿|na3 er5|pronoun|where|1|1|你去哪儿？|Where are you going?
+百|bai3|number|hundred|1|1|这个一百块。|This one is a hundred yuan.
+可能|ke3 neng2|adverb|maybe, possibly|2|3|他可能在家。|He may be at home.
+明白|ming2 bai5|verb|to understand, to be clear|3|2|我明白你的意思。|I understand what you mean.
+伤心|shang1 xin1|adjective|sad, heartbroken|4|1|别伤心，明天会好的。|Don't be sad. Tomorrow will be better.
+紧张|jin3 zhang1|adjective|nervous, tense|4|2|考试以前我很紧张。|I'm nervous before exams.
+肚子|du4 zi5|noun|belly, stomach|4|1|我肚子饿了。|I'm hungry.
+疼|teng2|adjective|sore, painful|2|2|我头疼。|I have a headache.
+机场|ji1 chang3|noun|airport|2|1|我们坐地铁去机场。|We take the metro to the airport.
+图书馆|tu2 shu1 guan3|noun|library|3|1|图书馆里很安静。|It's quiet in the library.
+干嘛|gan4 ma2|phrase|what are you up to; why (casual)|||你在干嘛？|What are you up to?
+汉堡|han4 bao3|noun|hamburger|||我想吃汉堡。|I'd like a hamburger.
+薯条|shu3 tiao2|noun|chips, French fries||1|薯条要热的才好吃。|Chips are only good when they're hot.
+懂|dong3|verb|to understand|2|2|这句话我不懂。|I don't understand this sentence.
+男朋友|nan2 peng2 you5|noun|boyfriend|1|1|她的男朋友很高。|Her boyfriend is tall.
+女朋友|nv3 peng2 you5|noun|girlfriend|1|1|他和女朋友去看电影。|He's going to a film with his girlfriend.
+单身|dan1 shen1|adjective|single, unmarried|7|1|我现在单身。|I'm single at the moment.
+打开|da3 kai1|verb|to open; to turn on|2|2|请打开窗户。|Please open the window.
+里面|li3 mian4|noun|inside|2|2|包里面有什么？|What's inside the bag?
+口红|kou3 hong2|noun|lipstick|||这个口红的颜色很好看。|This lipstick is a lovely colour.
+换|huan4|verb|to change, to swap|3|2|我想换一个大的。|I'd like to change it for a big one.
+理由|li3 you2|noun|reason, excuse|5|2|你有什么理由？|What's your reason?
+问|wen4|verb|to ask|1|3|我可以问你一个问题吗？|Can I ask you a question?
+和好|he2 hao3|verb|to make up after a fight|7||他们昨天吵架，今天就和好了。|They argued yesterday and made up today.
+该|gai1|verb|should, ought to|3|3|我该走了。|I should go.
+任性|ren4 xing4|adjective|wilful, headstrong|7|1|这个孩子有点任性。|This child is a bit wilful.
+其实|qi2 shi2|adverb|actually, in fact|3|3|其实我不喜欢咖啡。|Actually, I don't like coffee.
+植物|zhi2 wu4|noun|plant|4|1|他家有很多植物。|There are a lot of plants in his home.
+回复|hui2 fu4|verb|to reply|4|1|他还没回复我。|He hasn't replied to me yet.
+这次|zhe4 ci4|phrase|this time|||这次我请你吃饭。|This time dinner is on me.
+有点|you3 dian3|adverb|a bit, somewhat|||今天有点冷。|It's a bit cold today.
+普通|pu3 tong1|adjective|ordinary, common|4|2|这是一个普通的星期一。|It's an ordinary Monday.
+手术|shou3 shu4|noun|operation, surgery|5|2|手术很顺利。|The operation went well.
+天使|tian1 shi3|noun|angel|7|1|她像天使一样。|She's like an angel.
+治愈|zhi4 yu4|verb|to heal, to cure|7|1|音乐可以治愈人心。|Music can heal the heart.
+生病|sheng1 bing4|verb|to fall ill|1|1|我生病了，不能去上课。|I'm ill and can't go to class.
+药|yao4|noun|medicine|2|2|饭后吃药。|Take the medicine after meals.
+恐龙|kong3 long2|noun|dinosaur|7|1|小孩子都喜欢恐龙。|Children all love dinosaurs.
+生日|sheng1 ri4|noun|birthday|2|2|祝你生日快乐！|Happy birthday!
+惊喜|jing1 xi3|noun|(pleasant) surprise|5|1|我给你一个惊喜。|I have a surprise for you.
+蛋糕|dan4 gao1|noun|cake|3|1|这个蛋糕太甜了。|This cake is too sweet.
+气球|qi4 qiu2|noun|balloon|5|1|他买了一个红色的气球。|He bought a red balloon.
+室内|shi4 nei4|noun|indoors|||下雨天我们在室内玩。|On rainy days we play indoors.
+游戏|you2 xi4|noun|game|3|2|我们玩什么游戏？|What game shall we play?
+礼物|li3 wu4|noun|gift, present|3|2|谢谢你的礼物。|Thank you for the present.
+吹|chui1|verb|to blow|4|2|风吹得很大。|The wind is blowing hard.
+口哨|kou3 shao4|noun|whistle (with your lips)||1|他会吹口哨。|He can whistle.
+垃圾|la1 ji1|noun|rubbish|4|2|请不要乱扔垃圾。|Please don't drop litter.
+分类|fen1 lei4|verb|to sort, to classify|5|1|垃圾要分类。|Rubbish should be sorted.
+熊|xiong2|noun|bear|4|1|熊喜欢吃鱼。|Bears like eating fish.
+找|zhao3|verb|to look for|1|3|你在找什么？|What are you looking for?
+年|nian2|noun|year|1|3|一年有十二个月。|There are twelve months in a year.`;
 window.HP_CHARS = `你|ni3|you
 好|hao3|good
 什|shen2|what
@@ -608,4 +666,55 @@ window.HP_CHARS = `你|ni3|you
 哪|na3|which
 城|cheng2|city; wall
 北|bei3|north
-京|jing1|capital`;
+京|jing1|capital
+咖|ka1|(sound, in "coffee")
+啡|fei1|(sound, in "coffee")
+能|neng2|can, to be able to
+白|bai2|white; clear
+伤|shang1|to hurt; injury
+紧|jin3|tight
+张|zhang1|to stretch; sheet
+肚|du4|belly
+图|tu2|picture, map
+书|shu1|book
+馆|guan3|building open to the public
+嘛|ma2|what (casual)
+堡|bao3|fort; (sound, in "burger")
+薯|shu3|potato
+条|tiao2|strip; long thin thing
+男|nan2|male
+女|nv3|female
+单|dan1|single
+身|shen1|body
+打|da3|to hit; to open, to make
+口|kou3|mouth
+理|li3|reason, logic
+由|you2|cause; from
+和|he2|and; peace
+任|ren4|to let; duty
+性|xing4|nature, character
+其|qi2|its, that
+实|shi2|real, solid
+植|zhi2|to plant
+复|fu4|to return, to repeat
+次|ci4|time, occurrence
+普|pu3|general, widespread
+通|tong1|through, common
+术|shu4|skill, technique
+使|shi3|to send; envoy
+治|zhi4|to treat, to cure
+愈|yu4|to recover
+病|bing4|illness
+恐|kong3|fear
+龙|long2|dragon
+日|ri4|day, sun
+惊|jing1|to startle
+糕|gao1|cake
+室|shi4|room
+内|nei4|inside
+戏|xi4|play, drama
+礼|li3|ceremony; gift
+哨|shao4|whistle
+垃|la1|(in "rubbish")
+圾|ji1|(in "rubbish")
+类|lei4|kind, type`;

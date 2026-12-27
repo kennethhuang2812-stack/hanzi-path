@@ -25,7 +25,7 @@ test('dictionary entries are complete', () => {
 test('clips are well formed', () => {
   assert.equal(new Set(window.HP_CLIPS.map(c => c.id)).size, window.HP_CLIPS.length);
   for (const c of window.HP_CLIPS) {
-    if (c.yt) continue;
+    if (c.yt || c.tt) continue;
     assert.ok(c.video || window.HP_ART.SETS[c.scene], c.id);
     const cast = c.video ? null : window.HP_ART.SETS[c.scene].cast.map(k => k[0]);
     for (const [who, , en, o] of c.lines) {
@@ -35,13 +35,15 @@ test('clips are well formed', () => {
     }
   }
 });
-test('YouTube videos are well formed', () => {
-  const tubes = window.HP_CLIPS.filter(c => c.yt);
-  assert.equal(new Set(tubes.map(c => c.yt)).size, tubes.length);
+test('YouTube and TikTok videos are well formed', () => {
+  const tubes = window.HP_CLIPS.filter(c => c.yt || c.tt);
+  assert.equal(new Set(tubes.map(c => c.yt || c.tt)).size, tubes.length);
   for (const c of tubes) {
-    assert.match(c.yt, /^[\w-]{11}$/, c.id);
+    assert.ok(!c.yt !== !c.tt, `${c.id}: one player`);
+    if (c.yt) assert.match(c.yt, /^[\w-]{11}$/, c.id);
+    else { assert.match(c.tt, /^\d{19}$/, c.id); assert.match(c.by, /^@[\w.]+$/, c.id); assert.ok(c.hear, `${c.id}: TikTok clips list words only`); }
     assert.ok(c.by && c.title && c.en, c.id);
-    assert.ok(['story', 'song', 'people'].includes(c.kind), c.id);
+    assert.ok(['story', 'song', 'people', 'drama', 'cartoon'].includes(c.kind), c.id);
     assert.ok(!c.hear !== !c.lines, `${c.id}: needs captions or words, not both`);
     if (!c.lines) continue;
     assert.equal(c.license, 'CC BY', `${c.id}: captions need a licence that allows reuse`);

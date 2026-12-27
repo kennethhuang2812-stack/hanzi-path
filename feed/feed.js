@@ -9,7 +9,7 @@ const FREQ = ['', 'Less common', 'Common', 'Very common'];
 const PUNCT = /[，。！？、：…]+$/;
 const byId = {};
 CLIPS.forEach(c => {
-  byId[c.id] = c;
+  byId[c.id] = c; c.web = !!(c.yt || c.tt); c.tall ||= !!c.tt; // web: plays in YouTube's or TikTok's own player
   if (c.hear) c.lines = [[null, c.hear, '']]; // no captions, just words to listen for
   c.L = c.lines.map(([who, zh, en, o = {}]) => { const toks = zh.split(' ').map(t => { const w = t.replace(PUNCT, ''); return { w, tail: t.slice(w.length) }; }); return { who, toks, en, o, text: toks.map(t => t.w + t.tail).join('') }; });
   c.words = [...new Set(c.L.flatMap(l => l.toks.map(t => t.w)))];
@@ -46,21 +46,22 @@ const hasSound = () => unlocked && !app.P().fs.mute;
 
 /* ---------- feed order: unwatched first, easiest and most familiar first; then endless reshuffles ---------- */
 const familiar = c => c.words.filter(w => known(w) || (app.P().words[w]?.b ?? 0) > 0).length / c.words.length;
-const usable = () => navigator.onLine === false ? CLIPS.filter(c => !c.yt) : CLIPS; // YouTube needs a connection
-const firstPass = () => { const seen = app.P().seen, rank = c => (seen[c.id] ? 100 + seen[c.id] - app.today() : 0) + c.hsk - 3 * familiar(c); const by = tube => usable().filter(c => !!c.yt === tube).sort((a, b) => rank(a) - rank(b)), real = by(true), drawn = by(false), all = [];
-  while (real.length || drawn.length) all.push(...real.splice(0, 1), ...drawn.splice(0, 1)); // a real video, then a cartoon
+const usable = () => navigator.onLine === false ? CLIPS.filter(c => !c.web) : CLIPS; // real videos need a connection
+const firstPass = () => { const seen = app.P().seen, rank = c => (seen[c.id] ? 100 + seen[c.id] - app.today() : 0) + c.hsk - 3 * familiar(c); const from = c => c.tt ? 0 : !c.yt ? 1 : c.kind === 'drama' ? 2 : 3, piles = [[], [], [], []], all = []; usable().sort((a, b) => rank(a) - rank(b)).forEach(c => piles[from(c)].push(c));
+  while (piles.some(p => p.length)) piles.forEach(p => all.push(...p.splice(0, 1))); // TikTok, drawn clip, drama, other video, and round again
   const fresh = c => !seen[c.id]; return [...all.filter(fresh), ...all.filter(c => !fresh(c))].map(c => c.id); };
 const more = () => { let n = shuffle(usable().map(c => c.id)); while (n.length > 1 && n[0] === list[list.length - 1]) n = shuffle(n); list.push(...n); };
 
 /* ---------- markup ---------- */
 const caption = (c, i) => { const P = app.P(), l = c.L[i];
   return `<p class="zh">${l.toks.map((t, k) => `<span class="tk"><button class="tok${known(t.w) ? ' known' : ''}${P.saved[t.w] ? ' kept' : ''}" data-act="tok" data-w="${t.w}" data-k="${k}">${P.py ? `<span class="tpy">${known(t.w) ? '&nbsp;' : DICT[t.w].py}</span>` : ''}<span class="h">${t.w}</span></button>${t.tail ? `<i class="h">${t.tail}</i>` : ''}</span>`).join('')}</p>${P.fs.en && l.en ? `<p class="tr">${l.en}</p>` : ''}`; };
-const thumb = c => `<img src="https://i.ytimg.com/vi/${c.yt}/hqdefault.jpg" alt="" loading="lazy">`;
+const thumb = c => c.tt ? `<div class="cover h"><b>${c.title}</b></div>` : `<img src="https://i.ytimg.com/vi/${c.yt}/hqdefault.jpg" alt="" loading="lazy">`; // TikTok's own covers expire
+const site = c => c.tt ? 'TikTok' : 'YouTube', source = c => c.tt ? `https://www.tiktok.com/${c.by}/video/${c.tt}` : `https://www.youtube.com/watch?v=${c.yt}`;
 const slide = n => { const c = byId[list[n]], P = app.P();
-  if (c.yt) return `<div class="pic" data-act="fpause"><div class="tv">${thumb(c)}</div></div>
+  if (c.web) return `<div class="pic" data-act="fpause"><div class="tv">${thumb(c)}</div></div>
 <div class="low"><div class="tnote" role="status"></div><div class="fhead"><span class="lev">HSK ${c.hsk}</span><b class="h">${c.title}</b><span>${c.en}</span></div>
-<div class="rail"><button data-act="freplay" aria-label="${c.hear ? 'Back 5 seconds' : 'Replay this line'}">${ic('replay')}</button><button data-act="fmenu" aria-label="Caption settings">Aa</button><button data-act="frate" aria-label="Playback speed"></button><button data-act="fmark" aria-label="Bookmark clip" aria-pressed="${!!P.marks[c.id]}">${ic('mark')}</button><a href="https://www.youtube.com/watch?v=${c.yt}" target="_blank" rel="noopener">${c.by}${c.license ? ` · ${c.license}` : ''}</a></div>
-${c.hear ? '<p class="listen">Listen for these words</p>' : ''}<div class="cap" data-size="${P.fs.size}"></div>${c.hear ? '' : `<div class="segs">${c.L.map(() => '<i></i>').join('')}</div>`}</div>`;
+<div class="rail"><button data-act="freplay" aria-label="${c.hear ? 'Back 5 seconds' : 'Replay this line'}">${ic('replay')}</button><button data-act="fmenu" aria-label="Caption settings">Aa</button>${c.tt ? '' : '<button data-act="frate" aria-label="Playback speed"></button>'}<button data-act="fmark" aria-label="Bookmark clip" aria-pressed="${!!P.marks[c.id]}">${ic('mark')}</button><a href="${source(c)}" target="_blank" rel="noopener"><b>Open in ${site(c)}</b><span>${c.by}${c.license ? ` · ${c.license}` : ''}</span></a></div>
+${c.hear ? `<p class="listen">${c.about ? 'Words for this clip' : 'Listen for these words'}</p>` : ''}<div class="cap" data-size="${P.fs.size}"></div>${c.hear ? '' : `<div class="segs">${c.L.map(() => '<i></i>').join('')}</div>`}</div>`;
   return `<div class="pic" data-act="fpause">${c.video ? `<video src="${c.video}" playsinline preload="auto" muted></video>` : art.scene(c, 's' + n)}</div><div class="scrim"></div>
 <button class="bigplay" data-act="fpause" aria-label="Play">${ic('play')}</button>
 <div class="low"><div class="side"><div class="fhead"><span class="lev">HSK ${c.hsk}</span><b class="h">${c.title}</b><span>${c.en}</span></div><div class="rail"><button data-act="fspeak" aria-label="Act out this scene">${ic('mic')}</button><button data-act="freplay" aria-label="Replay this line">${ic('replay')}</button><button data-act="fmenu" aria-label="Caption settings">Aa</button><button data-act="frate" aria-label="Playback speed"></button><button data-act="fmark" aria-label="Bookmark clip" aria-pressed="${!!P.marks[c.id]}">${ic('mark')}</button></div></div>
@@ -68,7 +69,7 @@ ${c.hear ? '<p class="listen">Listen for these words</p>' : ''}<div class="cap" 
 
 function build() { // keep only the clips next to the current one in the page
   list.forEach((_, n) => { const el = slideEl(n); if (!el) return; const near = Math.abs(n - cur) <= 1;
-    if (near && !el.firstChild) { el.classList.toggle('tube', !!byId[list[n]].yt); el.innerHTML = slide(n); showLine(n, 0); } else if (!near && el.firstChild) el.innerHTML = ''; });
+    if (near && !el.firstChild) { const c = byId[list[n]]; el.classList.toggle('tube', c.web); el.classList.toggle('tall', !!c.tall); el.innerHTML = slide(n); showLine(n, 0); } else if (!near && el.firstChild) el.innerHTML = ''; });
 }
 function grow() { const f = $('#feed'), from = f.children.length; more(); f.insertAdjacentHTML('beforeend', list.slice(from).map((_, i) => `<section class="slide" data-n="${from + i}"></section>`).join('')); }
 
@@ -83,13 +84,13 @@ function showLine(n, i) { const el = slideEl(n), c = byId[list[n]], l = c.L[i]; 
   const pic = $('.pic', el); pic.dataset.line = i;
   $('.cap', el).innerHTML = caption(c, i); $('.cap', el).scrollTop = 0;
   el.querySelectorAll('.segs i').forEach((s, k) => s.className = k <= i ? 'on' : '');
-  if (!c.video && !c.yt) stage(el, c, i, i ? 1.13 : 1); }
+  if (!c.video && !c.web) stage(el, c, i, i ? 1.13 : 1); }
 
 function paint() { const el = slideEl(cur); if (!el?.firstChild) return; const P = app.P(), mute = !hasSound();
-  el.classList.toggle('paused', !playing && !card && !menu); el.classList.toggle('carded', !!card); $('.pic', el).classList.toggle('live', playing);
-  document.body.classList.toggle('tubed', !!clip().yt); if (clip().yt) tubeNote();
+  el.classList.toggle('paused', !playing && !card && !menu); el.classList.toggle('carded', !!card || menu); $('.pic', el).classList.toggle('live', playing);
+  document.body.classList.toggle('tubed', clip().web); if (clip().web) tubeNote();
   const snd = $('.snd'); snd.innerHTML = ic(mute ? 'off' : 'on') + (!unlocked && !P.fs.mute ? '<span>Tap for sound</span>' : ''); snd.setAttribute('aria-label', mute ? 'Turn sound on' : 'Mute');
-  $('[data-act=frate]', el).textContent = P.fs.rate + '×';
+  const speed = $('[data-act=frate]', el); if (speed) speed.textContent = P.fs.rate + '×';
   $('[data-act=fmark]', el).setAttribute('aria-pressed', !!P.marks[clip().id]);
   $('.cap', el).dataset.size = P.fs.size; }
 
@@ -107,7 +108,7 @@ function say(l, rate, on) { const v = app.voice(), tts = app.tts();
   } else if (tts) { on.start(); tts.speak(l.text, { language: 'zh-CN', rate: Math.min(1.5, Math.max(.7, rate)) }).then(on.end, on.fail); } else on.fail(); }
 function play(i = line) { halt(); if (cur < 0) return; const c = clip(); line = i; playing = true; showLine(cur, i); paint();
   if (c.video) return playVideo(c);
-  if (c.yt) return playTube(c);
+  if (c.web) return playTube(c);
   const l = c.L[i], rate = app.P().fs.rate, est = 700 + [...l.text].length * 270 / rate, g = gen; let ended = false;
   const done = () => { if (ended || g !== gen) return; ended = true; talk(false); lit(-1); later(next, 450 / rate); };
   const silent = () => { talk(true); let n = 0; l.toks.forEach((t, k) => { later(() => lit(k), n * 270 / rate); n += t.w.length + t.tail.length; }); later(done, est); };
@@ -120,30 +121,46 @@ function playVideo(c) { const v = vid(), g = gen, at = c.L[line].o.at; v.muted =
   v.ontimeupdate = () => { if (g !== gen) return; const k = c.L.findIndex(l => v.currentTime >= l.o.at[0] && v.currentTime < l.o.at[1]); if (k > line) { line = k; showLine(cur, k); } if (v.ended || v.currentTime >= c.L[c.L.length - 1].o.at[1]) { v.ontimeupdate = null; finished(); } };
   v.play().catch(() => { if (g === gen) { playing = false; paint(); } }); }
 
-/* ---------- YouTube videos: always in YouTube's own player, with nothing drawn over it ---------- */
+/* ---------- YouTube and TikTok videos: always in their own player, with nothing drawn over it ---------- */
 let tube = null, ytApi = null; // tube: the one live player, { n: its slide, p: player, ready, held, slow, broken, timer }
 const loadYT = () => ytApi ||= new Promise((ok, fail) => { if (window.YT?.Player) return ok();
   window.onYouTubeIframeAPIReady = ok; const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { ytApi = null; s.remove(); fail(); }; document.head.append(s); });
-function dropTube() { const t = tube; if (!t) return; tube = null; clearInterval(t.timer); clearTimeout(t.wait); try { t.p?.destroy(); } catch (e) {} t.host?.remove(); }
+// TikTok's player behind the same few methods as YouTube's. It is steered by messages: developers.tiktok.com/doc/embed-player
+class TikTokPlayer {
+  constructor(box, id, events) { this.t = 0; this.s = -1; this.f = document.createElement('iframe'); this.f.allow = 'autoplay; fullscreen'; this.f.title = 'TikTok video'; this.f.src = `https://www.tiktok.com/player/v1/${id}?autoplay=1&rel=0&controls=1`; // without autoplay it often never reports ready
+    this.on = e => { if (e.source !== this.f.contentWindow || e.origin !== 'https://www.tiktok.com' || !e.data?.['x-tiktok-player']) return; const { type, value } = e.data;
+      if (type === 'onPlayerReady') events.onReady(); else if (type === 'onStateChange') events.onStateChange({ data: this.s = value });
+      else if (type === 'onCurrentTime') this.t = value.currentTime; else if (type === 'onPlayerError') events.onError(); else if (type === 'onMute' && !value) events.onSound(); };
+    addEventListener('message', this.on); box.replaceWith(this.f); }
+  send(type, value) { this.f.contentWindow?.postMessage({ type, value, 'x-tiktok-player': true }, 'https://www.tiktok.com'); }
+  playVideo() { this.send('play'); } pauseVideo() { this.send('pause'); } seekTo(t) { this.t = t; this.send('seekTo', t); }
+  mute() { this.send('mute'); } unMute() { this.send('unMute'); } setPlaybackRate() {}
+  getCurrentTime() { return this.t; } getPlayerState() { return this.s; }
+  destroy() { removeEventListener('message', this.on); this.f.remove(); }
+}
+function dropTube() { const t = tube; if (!t) return; tube = null; clearInterval(t.timer); clearTimeout(t.wait); clearTimeout(t.quiet); try { t.p?.destroy(); } catch (e) {} t.host?.remove(); }
 function holdTube() { if (!tube) return; tube.held = true; clearTimeout(tube.wait); if (tube.ready) tube.p.pauseVideo(); }
 function tuneTube() { if (!tube?.ready) return; hasSound() ? tube.p.unMute() : tube.p.mute(); tube.p.setPlaybackRate(app.P().fs.rate); }
-function tubeNote() { const e = $('.tnote', slideEl(cur)); if (!e) return;
-  const t = tube?.broken ? tube.broken : tube?.slow ? 'Tap the video if it hasn’t started' : playing && !unlocked && !app.P().fs.mute ? '<button data-act="fsound">Tap for sound</button>' : '';
+function tubeNote() { // one line above the title when something needs a tap
+  const e = $('.tnote', slideEl(cur)); if (!e) return;
+  const t = tube?.broken ? tube.broken : tube?.slow ? 'Tap the video if it hasn’t started' : playing && tube?.hushed && hasSound() ? 'Tap the speaker on the video for sound' : playing && !unlocked && !app.P().fs.mute ? '<button data-act="fsound">Tap for sound</button>' : '';
   if (e.innerHTML !== t) e.innerHTML = t; }
 function playTube(c) { playing = false; // true once YouTube says it is playing
   if (tube?.n !== cur) { dropTube(); const t = tube = { n: cur }, el = slideEl(cur);
     t.host = document.createElement('div'); t.host.className = 'yt'; t.host.append(document.createElement('div')); $('.tv', el).append(t.host);
     const broke = m => { if (tube !== t) return; clearTimeout(t.wait); t.slow = false; t.broken = m; playing = false; paint(); };
-    loadYT().then(() => { if (tube !== t) return;
-      t.p = new YT.Player(t.host.firstChild, { width: '100%', height: '100%', videoId: c.yt, host: 'https://www.youtube-nocookie.com', playerVars: { playsinline: 1, rel: 0, start: c.hear ? 0 : c.L[0].o.at[0] },
-        events: { onReady: () => { if (tube !== t) return; t.ready = true; if (!t.held) runTube(c); }, onStateChange: e => tube === t && tubeState(c, e.data), onError: () => broke('YouTube can’t play this one here. Swipe up for the next.') } });
+    const events = { onSound: () => { if (tube === t && t.hushed) { t.hushed = false; paint(); } }, onReady: () => { if (tube !== t) return; t.ready = true; if (!t.held) runTube(c); }, onStateChange: e => tube === t && tubeState(c, e.data), onError: () => broke(`${site(c)} can’t play this one here. Swipe up for the next.`) };
+    if (c.tt) t.p = new TikTokPlayer(t.host.firstChild, c.tt, events);
+    else loadYT().then(() => { if (tube !== t) return;
+      t.p = new YT.Player(t.host.firstChild, { width: '100%', height: '100%', videoId: c.yt, host: 'https://www.youtube-nocookie.com', playerVars: { playsinline: 1, rel: 0, start: c.hear ? 0 : c.L[0].o.at[0] }, events });
     }, () => broke('No connection to YouTube. Swipe up for the next clip.'));
     t.timer = setInterval(() => followTube(c), 250); }
   const t = tube; t.held = false; clearTimeout(t.wait); t.wait = setTimeout(() => { if (tube === t && !playing) { t.slow = true; tubeNote(); } }, 5000);
   if (t.ready) runTube(c); paint(); }
-function runTube(c) { const t = tube, p = t.p; if (t.broken) return; tuneTube();
+function runTube(c) { const t = tube, p = t.p; if (t.broken) return; clearTimeout(t.quiet); tuneTube();
   if (!c.hear) { const at = c.L[line].o.at; if (Math.abs(p.getCurrentTime() - at[0]) > .5) p.seekTo(at[0], true); }
-  p.playVideo(); }
+  p.playVideo();
+  if (c.tt && hasSound()) t.quiet = setTimeout(() => { if (tube === t && !playing && !t.held) { t.hushed = true; p.mute(); p.playVideo(); } }, 2500); } // a blocked start with sound still works muted
 function tubeState(c, s) { // 0 ended, 1 playing, 2 paused, 3 loading; -1 also covers adverts
   if (s === 1) { if (tube.held) { if (card || menu) return tube.p.pauseVideo(); tube.held = false; } clearTimeout(tube.wait); tube.slow = false; playing = true; paint(); }
   else if (s === 2) { playing = false; paint(); }
@@ -155,7 +172,7 @@ function followTube(c) { if (!tube.ready || !playing || c.hear || tube.p.getPlay
 const next = () => line + 1 < clip().L.length ? play(line + 1) : finished();
 function finished() { const P = app.P(), c = clip(), t = app.today();
   if (P.seen[c.id] !== t) { const first = !Object.keys(P.seen).length; P.seen[c.id] = t; app.award(2); if (first) toast('Swipe up for the next clip', 'up'); }
-  if (c.yt) { halt(); playing = false; line = 0; return paint(); } // no looping: that would replay the adverts
+  if (c.web) { halt(); playing = false; line = 0; return paint(); } // no looping: that would replay the adverts
   const v = vid(); if (v) v.pause(); later(() => play(0), 900); }
 const pause = () => { halt(); playing = false; talk(false); lit(-1); paint(); };
 function moveTo(n) { if (n === cur || !list[n]) return; closeCard(true); menu = false; $('.fmenu')?.remove(); halt(); dropTube(); slideEl(cur)?.querySelector('.pic')?.classList.remove('live'); cur = n; line = 0; if (n >= list.length - 3) grow(); build(); play(0); }
@@ -172,7 +189,7 @@ function drawCard() { const el = slideEl(cur), d = DICT[card.w]; $('.wcard', el)
   $('.low', el).insertAdjacentHTML('afterbegin', `<div class="wcard" role="dialog" aria-label="${d.cn}"><div class="ctop"><div><b class="h">${d.cn}</b><span>${d.py}</span></div><button class="cspk" data-act="csay" data-t="${d.cn}" aria-label="Play word">${ic('on')}</button><button class="cx" data-act="cclose" aria-label="Close">${ic('x')}</button></div>
 <div class="ctabs" role="tablist">${[['mean', 'Meaning'], ['chars', 'Characters'], ['use', 'Usage']].map(([k, t]) => `<button role="tab" aria-selected="${card.tab === k}" data-act="ctab" data-t="${k}">${t}</button>`).join('')}</div><div class="cbody">${tabBody()}</div>
 <div class="crow"><button class="cbtn" data-act="cknow" aria-pressed="${known(d.cn)}">${known(d.cn) ? ic('check') + 'Known' : 'I know this'}</button>${saveBtn(d.cn)}</div><i class="nub"></i></div>`);
-  if (clip().yt) return; // a sheet below the player, placed by feed.css
+  if (clip().web) return; // a sheet below the player, placed by feed.css
   const w = $('.wcard', el), r = tok.getBoundingClientRect(), wl = w.getBoundingClientRect(); w.style.bottom = ($('.low', el).getBoundingClientRect().bottom - r.top + 12) + 'px'; w.style.maxHeight = (r.top - box.top - 24) + 'px';
   $('.nub', w).style.left = Math.min(wl.width - 26, Math.max(12, r.left + r.width / 2 - wl.left - 9)) + 'px'; }
 function openCard(b) { menu = false; $('.fmenu')?.remove(); halt(); playing = false; card = { w: b.dataset.w, k: +b.dataset.k, tab: 'mean' }; talk(false); lit(-1); drawCard(); paint(); if (hasSound()) app.speak(card.w); }
@@ -201,17 +218,17 @@ setInterval(() => { if (document.hidden || !(playing || api.speaking?.())) retur
 
 /* ---------- explore ---------- */
 let level = 0, query = '', kind = '';
-const KINDS = { '': 'Everything', cartoon: 'Cartoons', story: 'Stories', song: 'Songs', people: 'Real people' }, kindOf = c => c.kind || 'cartoon';
+const KINDS = { '': 'Everything', tiktok: 'TikTok', drama: 'Dramas', cartoon: 'Cartoons', story: 'Stories', song: 'Songs', people: 'Real people' }, isKind = (c, k) => !k || (k === 'tiktok' ? !!c.tt : (c.kind || 'cartoon') === k);
 const topBar = v => `<div class="top2"><button class="goal" data-act="fgoals" aria-label="Daily goal"></button><div class="split"><button data-act="feed" ${v === 'feed' ? 'aria-current="page"' : ''}>For you</button><button data-act="explore" ${v === 'explore' ? 'aria-current="page"' : ''}>Explore</button></div>${v === 'feed' ? '<button class="snd" data-act="fsound" aria-label="Sound"></button>' : '<span class="snd0"></span>'}</div>`;
 const flat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[\s，。！？'’]/g, '');
 CLIPS.forEach(c => { c.find = flat([c.title, c.en, c.by || '', ...c.L.flatMap(l => [l.text, l.en]), ...c.words.flatMap(w => [DICT[w].py, DICT[w].en])].join('|')); });
-function grid() { const P = app.P(), q = flat(query), cs = CLIPS.filter(c => (!level || c.hsk === level) && (!kind || kindOf(c) === kind) && c.find.includes(q));
+function grid() { const P = app.P(), q = flat(query), cs = CLIPS.filter(c => (!level || c.hsk === level) && isKind(c, kind) && c.find.includes(q));
   return cs.map((c, i) => `<button data-act="fopen" data-t="${c.id}">${pic({ c: c.id, l: 0 }, 'e' + i)}<span class="lev">HSK ${c.hsk}</span>${P.seen[c.id] ? `<span class="seen" aria-label="Watched">${ic('check')}</span>` : ''}<b class="h">${c.title}</b><span>${c.en}</span></button>`).join('') || `<p class="mute none">No clips match. Try another word or level.</p>`; }
 const explore = () => { const ls = [...new Set(CLIPS.map(c => c.hsk))].sort(); return `${topBar('explore')}<div class="wrap pg explore"><input class="ty" id="find" type="search" placeholder="Search for a word" value="${query.replace(/[&"<]/g, c => `&#${c.charCodeAt()};`)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search clips"><div class="levels kinds" role="group" aria-label="Kind of clip">${Object.entries(KINDS).map(([k, t]) => `<button data-act="fkind" data-t="${k}" aria-pressed="${kind === k}">${t}</button>`).join('')}</div><div class="levels" role="group" aria-label="Level">${[0, ...ls].map(n => `<button data-act="flevel" data-i="${n}" aria-pressed="${level === n}">${n ? 'HSK ' + n : 'All levels'}</button>`).join('')}</div><div class="marks" id="grid">${grid()}</div></div>`; };
 document.addEventListener('input', e => { if (e.target.id === 'find') { query = e.target.value; $('#grid').innerHTML = grid(); dress($('#grid')); } });
 
 /* ---------- flashcards ---------- */
-const still = (s, uid) => { const c = byId[s.c]; return c.yt ? thumb(c) : c.video ? `<video src="${c.video}#t=${c.L[s.l].o.at[0]}" muted playsinline preload="metadata"></video>` : art.scene(c, uid); };
+const still = (s, uid) => { const c = byId[s.c]; return c.web ? thumb(c) : c.video ? `<video src="${c.video}#t=${c.L[s.l].o.at[0]}" muted playsinline preload="metadata"></video>` : art.scene(c, uid); };
 function dress(root) { root.querySelectorAll('[data-still]').forEach(e => { const [id, l] = e.dataset.still.split(':'), o = byId[id].L[+l].o; e.querySelectorAll('[data-l]').forEach(x => { const [a, b] = x.dataset.l.split('-'); x.classList.toggle('on', +l >= +a && +l <= +b); }); e.querySelectorAll('.ch').forEach(x => x.dataset.face = o[x.dataset.who] || 'open'); }); }
 const pic = (s, uid) => `<div class="still" data-still="${s.c}:${s.l}" data-line="${s.l}">${still(s, uid)}</div>`;
 function deck() { const P = app.P(), ws = savedWords(), d = due(), t = app.today(), marks = Object.keys(P.marks);
@@ -243,9 +260,9 @@ function act(a, b) { const P = app.P(); if (swallow) { swallow = false; if (a ==
     case 'fgoal': P.fs.goal = +b.dataset.i; app.save(); goals = false; drawGoals(); drawGoal(); break;
     case 'fopen': start = b.dataset.t; app.go('feed'); break;
     case 'fpause': if (goals) { goals = false; drawGoals(); } else if (card) closeCard(); else if (menu) { menu = false; drawMenu(); play(line); } else playing ? pause() : play(line); break;
-    case 'fsound': P.fs.mute = !P.fs.mute; app.save(); if (clip().yt) tuneTube(); if (card || menu || clip().yt) paint(); else play(line); break;
+    case 'fsound': P.fs.mute = !P.fs.mute; app.save(); if (clip().web) tuneTube(); if (card || menu || clip().web) paint(); else play(line); break;
     case 'freplay': closeCard(true); menu = false; drawMenu(); if (clip().hear && tube?.ready) tube.p.seekTo(Math.max(0, tube.p.getCurrentTime() - 5), true); play(line); break;
-    case 'frate': P.fs.rate = RATES[(RATES.indexOf(P.fs.rate) + 1) % RATES.length]; app.save(); if (clip().yt) tuneTube(); if (card || menu || !playing || clip().yt) paint(); else play(line); break;
+    case 'frate': P.fs.rate = RATES[(RATES.indexOf(P.fs.rate) + 1) % RATES.length]; app.save(); if (clip().web) tuneTube(); if (card || menu || !playing || clip().web) paint(); else play(line); break;
     case 'fmark': { const id = clip().id; if (P.marks[id]) delete P.marks[id]; else { P.marks[id] = 1; toast('Clip bookmarked in Cards', 'check'); } app.save(); paint(); break; }
     case 'fmenu': if (menu) { menu = false; drawMenu(); play(line); } else { closeCard(true); pause(); menu = true; drawMenu(); paint(); } break;
     case 'fsize': P.fs.size = +b.dataset.i; app.save(); drawMenu(); paint(); break;

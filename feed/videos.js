@@ -1,10 +1,12 @@
-// Real videos for the Watch feed, played in YouTube's own player. Nothing is downloaded or copied.
+// Real videos for the Watch feed, played in YouTube's or TikTok's own player. Nothing is downloaded or copied.
 //
-// A video is { id, kind, title, en, yt, by } plus one of:
+// A video is { id, kind, title, en, by } plus yt (YouTube id) or tt (TikTok id, with by as the @account), plus one of:
 //   lines  captions timed to the video, [null, chinese, english, {at: [start, end]}], in seconds.
 //          Only for videos whose licence allows reuse (license: 'CC BY'). Their captions are adapted from the video's own.
 //   hear   words to listen for, separated by spaces. Use this for every other video: do not copy its script.
-// kind is story, song or people. Every word needs an entry in dict.js. level sets the HSK level by hand, for word lists too short to judge from.
+//          Add about: true when the words come from the title and pictures, not from speech or subtitles we checked.
+// kind is story, song, people, drama or cartoon. tall: true gives an upright YouTube Short a tall player (TikTok always gets one).
+// Dramas and cartoons must come from the rights holder's own channel, never a fan upload. Every word needs an entry in dict.js. level sets the HSK level by hand, for word lists too short to judge from.
 // Checked 2026-12-27: each one is public and its owner allows it to play on other sites.
 window.HP_CLIPS.push(
 { id: 'yt-learn', kind: 'story', title: '我学中文', en: 'I learn Chinese', yt: 'aUDav7vcX3M', by: 'Listening Chinese With Me', license: 'CC BY', lines: [
@@ -79,5 +81,31 @@ window.HP_CLIPS.push(
 { id: 'yt-drink', kind: 'people', title: '买一杯咖啡', en: 'Ordering a drink at a real café', yt: 'rl4rZbeXAdc', by: 'MandarinMoon', level: 2, hear: '您 要 什么 先 这里' },
 { id: 'yt-boba', kind: 'people', title: '怎么点奶茶', en: 'How to order milk tea', yt: 'SbWgQnoQgEQ', by: "That's Mandarin", level: 3, hear: '奶茶 糖 冰 喜欢 如果 先' },
 { id: 'yt-city', kind: 'people', title: '你最喜欢中国哪个城市？', en: 'Street interviews: your favourite city', yt: '1W7HgwPYhp4', by: 'Chinese with Mandarin HQ', level: 2, hear: '最 喜欢 中国 哪个 城市 北京 上海 西安 因为 家' },
-{ id: 'yt-donteat', kind: 'people', title: '你不吃什么东西？', en: "Street interviews: what don't you eat?", yt: 'p0jFSceGkcE', by: 'Chinese with Mandarin HQ', level: 2, hear: '你 不 吃 什么 东西 我 太 辣 海鲜' }
+{ id: 'yt-donteat', kind: 'people', title: '你不吃什么东西？', en: "Street interviews: what don't you eat?", yt: 'p0jFSceGkcE', by: 'Chinese with Mandarin HQ', level: 2, hear: '你 不 吃 什么 东西 我 太 辣 海鲜' },
+// TikTok: words are the ones shown on screen
+{ id: 'tt-friend', kind: 'song', title: '我的朋友在哪里？', en: 'Where is my friend? The song', tt: '7639373231060798741', by: '@learnchinesethrou', hear: '一 二 三 我 的 朋友 在 哪里 这里' },
+{ id: 'tt-doing', kind: 'people', title: '你在做什么？', en: 'Three ways to ask “what are you doing?”', tt: '7199855811919760645', by: '@chinese_with_jolie', level: 1, hear: '你 在 做 什么 干嘛 呢' },
+{ id: 'tt-polite', kind: 'people', title: '早上好！', en: 'Everyday polite phrases', tt: '7662390006664744205', by: '@jing.mandarin', level: 1, hear: '你好 谢谢 不客气 早上 晚安 再见 可能 明白' },
+{ id: 'tt-numbers', kind: 'people', title: '从一到一百', en: 'Numbers from 1 to 100', tt: '7675740793360944415', by: '@chineseteacherkiki8', hear: '一 五 十 十一 二十 百' },
+{ id: 'tt-trip', kind: 'people', title: '去中国以前', en: 'What to say before you visit China', tt: '7657520287046552849', by: '@caleychinese', level: 1, hear: '多少 钱 我 要 这个 不 辣' },
+{ id: 'tt-where', kind: 'people', title: '你在哪儿？', en: 'Where are you?', tt: '7527339730485136658', by: '@learnchinesedaily25', hear: '你 在 哪儿 机场 学校 超市 图书馆' },
+{ id: 'tt-wrong', kind: 'people', title: '你怎么了？', en: "What's wrong?", tt: '7533531396652977415', by: '@learnchinesedaily25', hear: '你 怎么 困 伤心 紧张 肚子 疼' },
+{ id: 'tt-coffee', kind: 'people', title: '我很困', en: 'Slow Chinese vlog: coffee before class', tt: '7689251751261752596', by: '@chinesewithsherry_', hear: '今天 困 节 课 杯 咖啡 度 冰 苦' },
+{ id: 'tt-native', kind: 'people', title: '可以呀！', en: 'Sound more like a native speaker', tt: '7255230682174115073', by: '@jiayouchinese', level: 2, hear: '谢谢 可以 吃 汉堡 薯条' },
+{ id: 'tt-daily', kind: 'people', title: '我不知道', en: 'Short phrases for every day', tt: '7428006647928196395', by: '@chinese_teacher_gene', level: 2, hear: '知道 懂 便宜 男朋友 女朋友 单身 喜欢 爱' },
+// Drama clips from the broadcasters' own channels: words read from the subtitles
+{ id: 'dr-lipstick', kind: 'drama', title: '奈何BOSS又如何', en: 'Well-Dominated Love: the boss buys a lipstick', yt: '8IsgsqBcp4M', by: 'MangoTV Drama', hear: '打开 里面 什么 买 找 口红 名字 真的 男朋友' },
+{ id: 'dr-kitchen', kind: 'drama', title: '我，喜欢你', en: 'Dating in the Kitchen: haggling at the market', yt: '0DD2QWnEezQ', by: 'Tencent Video', hear: '换 理由 问 怎么 知道 地方 看' },
+{ id: 'dr-moonlight', kind: 'drama', title: '月光变奏曲', en: 'Moonlight: a confession online', yt: '29z1l6JkB4E', by: 'iQIYI', hear: '其实 现在 开心 植物 回复' },
+{ id: 'dr-crush', kind: 'drama', title: '原来我很爱你', en: 'Crush: a song for someone', yt: 'pazJ7p1IyrM', by: 'iQIYI', hear: '这次 歌 名字 有点 普通 爱' },
+{ id: 'dr-sweet', kind: 'drama', title: '世界微尘里', en: 'Sweet Teeth: falling for a doctor', yt: 'HeARIogS710', by: 'iQIYI', level: 5, hear: '做 手术 天使 治愈' },
+{ id: 'dr-fireworks', kind: 'drama', title: '我的人间烟火', en: 'Fireworks of My Heart: making up', yt: '8zEwkPiZ0zY', by: 'MangoTV Drama', level: 5, hear: '什么 和好 不 该 任性 年' },
+// Official cartoons
+{ id: 'ct-ill', kind: 'cartoon', title: '小猪佩奇生病了', en: 'Peppa Pig is ill', yt: '6hK4lYq1iSI', by: 'Peppa Pig (official)', tall: true, about: true, hear: '生病 医生 药' },
+{ id: 'ct-dinosaur', kind: 'cartoon', title: '恐龙先生不见了', en: "George's dinosaur is missing", yt: 'jYZJQRaIqrc', by: 'Peppa Pig (official)', tall: true, about: true, level: 2, hear: '恐龙 找 爸爸 妈妈' },
+{ id: 'ct-birthday', kind: 'cartoon', title: '妈妈的生日惊喜', en: "Mummy Pig's birthday surprise", yt: 'slxGEvwLmiU', by: 'Peppa Pig (official)', tall: true, about: true, level: 3, hear: '妈妈 生日 惊喜 蛋糕 气球' },
+{ id: 'ct-indoor', kind: 'cartoon', title: '室内游戏', en: 'Peppa Pig: indoor games', yt: 'dqqgQiR2_GA', by: 'Peppa Pig (official)', about: true, level: 3, hear: '室内 游戏 朋友 气球 礼物' },
+{ id: 'ct-whistle', kind: 'cartoon', title: '吹口哨', en: 'Peppa Pig learns to whistle', yt: 'OsGis2oGFOs', by: 'Peppa Pig (official)', about: true, hear: '吹 口哨 学 会' },
+{ id: 'ct-bears', kind: 'cartoon', title: '垃圾分类', en: 'Boonie Bears sort the rubbish', yt: '9TTsca8pCmc', by: 'Boonie Bears (official)', tall: true, about: true, level: 4, hear: '熊 垃圾 分类' },
+{ id: 'ct-mum', kind: 'song', title: '我的好妈妈', en: 'My good mum: a BabyBus song', yt: 'BRnt1wp1hdY', by: 'BabyBus (official)', about: true, hear: '我 的 好 妈妈' }
 );
