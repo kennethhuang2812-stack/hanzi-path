@@ -43,7 +43,7 @@ test('YouTube and TikTok videos are well formed', () => {
     if (c.yt) assert.match(c.yt, /^[\w-]{11}$/, c.id);
     else { assert.match(c.tt, /^\d{19}$/, c.id); assert.match(c.by, /^@[\w.]+$/, c.id); assert.ok(c.hear, `${c.id}: TikTok clips list words only`); }
     assert.ok(c.by && c.title && c.en, c.id);
-    assert.ok(['story', 'song', 'people', 'drama', 'cartoon'].includes(c.kind), c.id);
+    assert.ok(['story', 'song', 'people', 'drama', 'donghua'].includes(c.kind), c.id);
     assert.ok(!c.hear !== !c.lines, `${c.id}: needs captions or words, not both`);
     if (!c.lines) continue;
     assert.equal(c.license, 'CC BY', `${c.id}: captions need a licence that allows reuse`);

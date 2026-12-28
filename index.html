@@ -265,7 +265,7 @@ const fix=d=>{const p=fresh();if(d&&typeof d==='object'){p.xp=+d.xp||0;p.goal=+d
  for(const[k,v]of Object.entries(d.days||{}))p.days[k]=+v||0;
  for(const[k,v]of Object.entries(d.words||{}))if((BY[k]&&!BY[k].x||F.DICT[k])&&v)p.words[k]={b:+v.b||0,d:+v.d||0,n:+v.n||0,x:+v.x||0,l:+v.l||0};
  for(const k of Object.keys(d.done||{}))if(LESSONS.some(l=>l.id===k))p.done[k]=1;
- for(const[k,v]of Object.entries(d.saved||{}))if(F.DICT[k]&&p.words[k]&&F.byId[v?.c]?.L[v.l])p.saved[k]={c:v.c,l:+v.l,...(v.f?{f:1}:{})};
+ for(const[k,v]of Object.entries(d.saved||{}))if(F.DICT[k]&&p.words[k]&&typeof v?.c==='string'&&(!F.byId[v.c]||F.byId[v.c].L[v.l]))p.saved[k]={c:v.c,l:+v.l||0,...(v.f?{f:1}:{})};
  for(const k of Object.keys(d.know||{}))if(F.DICT[k])p.know[k]=1;
  for(const k of Object.keys(d.marks||{}))if(F.byId[k])p.marks[k]=1;
  for(const[k,v]of Object.entries(d.seen||{}))if(F.byId[k])p.seen[k]=+v||0;

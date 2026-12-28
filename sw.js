@@ -1,6 +1,6 @@
 // Offline support: keep the app shell and fonts in a cache.
 // Bump VERSION whenever index.html or a file in feed/ changes so phones pick up the new copy.
-const VERSION = 'hanzi-path-v5';
+const VERSION = 'hanzi-path-v6';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './feed/feed.css', './feed/dict.js', './feed/clips.js', './feed/videos.js', './feed/art.js', './feed/feed.js', './feed/sounds.js', './feed/match.js', './feed/speak.js', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {

@@ -5,8 +5,8 @@
 //          Only for videos whose licence allows reuse (license: 'CC BY'). Their captions are adapted from the video's own.
 //   hear   words to listen for, separated by spaces. Use this for every other video: do not copy its script.
 //          Add about: true when the words come from the title and pictures, not from speech or subtitles we checked.
-// kind is story, song, people, drama or cartoon. tall: true gives an upright YouTube Short a tall player (TikTok always gets one).
-// Dramas and cartoons must come from the rights holder's own channel, never a fan upload. Every word needs an entry in dict.js. level sets the HSK level by hand, for word lists too short to judge from.
+// kind is story, song, people, drama or donghua (Chinese animation). tall: true gives an upright YouTube Short a tall player (TikTok always gets one).
+// Dramas and donghua must come from the rights holder's own channel, never a fan upload. Every word needs an entry in dict.js. level sets the HSK level by hand, for word lists too short to judge from.
 // Checked 2026-12-27: each one is public and its owner allows it to play on other sites.
 window.HP_CLIPS.push(
 { id: 'yt-learn', kind: 'story', title: '我学中文', en: 'I learn Chinese', yt: 'aUDav7vcX3M', by: 'Listening Chinese With Me', license: 'CC BY', lines: [
@@ -100,12 +100,20 @@ window.HP_CLIPS.push(
 { id: 'dr-crush', kind: 'drama', title: '原来我很爱你', en: 'Crush: a song for someone', yt: 'pazJ7p1IyrM', by: 'iQIYI', hear: '这次 歌 名字 有点 普通 爱' },
 { id: 'dr-sweet', kind: 'drama', title: '世界微尘里', en: 'Sweet Teeth: falling for a doctor', yt: 'HeARIogS710', by: 'iQIYI', level: 5, hear: '做 手术 天使 治愈' },
 { id: 'dr-fireworks', kind: 'drama', title: '我的人间烟火', en: 'Fireworks of My Heart: making up', yt: '8zEwkPiZ0zY', by: 'MangoTV Drama', level: 5, hear: '什么 和好 不 该 任性 年' },
-// Official cartoons
-{ id: 'ct-ill', kind: 'cartoon', title: '小猪佩奇生病了', en: 'Peppa Pig is ill', yt: '6hK4lYq1iSI', by: 'Peppa Pig (official)', tall: true, about: true, hear: '生病 医生 药' },
-{ id: 'ct-dinosaur', kind: 'cartoon', title: '恐龙先生不见了', en: "George's dinosaur is missing", yt: 'jYZJQRaIqrc', by: 'Peppa Pig (official)', tall: true, about: true, level: 2, hear: '恐龙 找 爸爸 妈妈' },
-{ id: 'ct-birthday', kind: 'cartoon', title: '妈妈的生日惊喜', en: "Mummy Pig's birthday surprise", yt: 'slxGEvwLmiU', by: 'Peppa Pig (official)', tall: true, about: true, level: 3, hear: '妈妈 生日 惊喜 蛋糕 气球' },
-{ id: 'ct-indoor', kind: 'cartoon', title: '室内游戏', en: 'Peppa Pig: indoor games', yt: 'dqqgQiR2_GA', by: 'Peppa Pig (official)', about: true, level: 3, hear: '室内 游戏 朋友 气球 礼物' },
-{ id: 'ct-whistle', kind: 'cartoon', title: '吹口哨', en: 'Peppa Pig learns to whistle', yt: 'OsGis2oGFOs', by: 'Peppa Pig (official)', about: true, hear: '吹 口哨 学 会' },
-{ id: 'ct-bears', kind: 'cartoon', title: '垃圾分类', en: 'Boonie Bears sort the rubbish', yt: '9TTsca8pCmc', by: 'Boonie Bears (official)', tall: true, about: true, level: 4, hear: '熊 垃圾 分类' },
-{ id: 'ct-mum', kind: 'song', title: '我的好妈妈', en: 'My good mum: a BabyBus song', yt: 'BRnt1wp1hdY', by: 'BabyBus (official)', about: true, hear: '我 的 好 妈妈' }
+{ id: 'dr-joy', kind: 'drama', title: '庆余年', en: 'Joy of Life: dinner with a shadow over it', yt: 'yN8vKSjibM4', by: 'Tencent Video', hear: '好吃 鱼 特意 专门 给 做' },
+{ id: 'dr-untamed', kind: 'drama', title: '陈情令', en: 'The Untamed: Wei Wuxian teases Lan Wangji', yt: 'lUf1Kyki-lk', by: 'Tencent Video', hear: '或者 两 字 事情 真的' },
+{ id: 'dr-knockout', kind: 'drama', title: '狂飙', en: 'The Knockout: An Xin sees through a trick', yt: 'WmCr6Muw9Uw', by: 'iQIYI', hear: '不对 这样 他们 飞机' },
+{ id: 'dr-fairy', kind: 'drama', title: '苍兰诀', en: 'Love Between Fairy and Devil: a confession', yt: 'EJ2RPauq3mw', by: 'iQIYI', hear: '叶子 普通 草 告诉 永远 一起' },
+{ id: 'dr-threebody', kind: 'drama', title: '三体', en: 'Three-Body: episode 16 trailer', yt: '0-MX_vm54f0', by: 'Tencent Video', hear: '意外 什么 意思 说明 加入 我们' },
+{ id: 'dr-glory', kind: 'drama', title: '你是我的荣耀', en: 'You Are My Glory: trailer', yt: 'XNZN-8iQpKo', by: 'Tencent Video', hear: '一直 想 偷偷 准备 生日 礼物 后悔 冲动' },
+{ id: 'dr-season', kind: 'drama', title: '漫长的季节', en: 'The Long Season: trailer', yt: 'fPut2AotyEo', by: 'Tencent Video', hear: '人 动物 区别 往 前 看 别 回头 故事' },
+// Donghua (Chinese animation) for grown-ups, from the makers' or broadcasters' own channels
+{ id: 'dh-avatar', kind: 'donghua', title: '全职高手', en: "The King's Avatar: Ye Xiu against Huang Shaotian", yt: '2zurdDhSj5M', by: 'Tencent Video', hear: '现在 谁 看见 没有 技能 职业' },
+{ id: 'dh-soulland', kind: 'donghua', title: '斗罗大陆', en: 'Soul Land: Xiao Wu saves Tang San', yt: 'wT_9UZQHd2E', by: 'Tencent Video', hear: '梦见 没有 讲 完美 爱人' },
+{ id: 'dh-founder', kind: 'donghua', title: '魔道祖师Q', en: 'The Founder of Diabolism Q', yt: 'H7p_9eAN1hg', by: 'Tencent Video', hear: '想 吃 原来 会 好' },
+{ id: 'dh-tgcf', kind: 'donghua', title: '天官赐福', en: "Heaven Official's Blessing: across the desert", yt: 'hCpaZGQtZ5g', by: 'Made By Bilibili', about: true, hear: '沙漠 太阳 帽子 走' },
+{ id: 'dh-mortal', kind: 'donghua', title: '凡人修仙传', en: "A Mortal's Journey: Han Li's breakthrough", yt: 'jiiClXJDnLM', by: 'Made By Bilibili', hear: '怎么 会 可怕 进入 十' },
+{ id: 'dh-pig', kind: 'donghua', title: '中国奇谭：小猪', en: 'Yao Chinese Folktales II: turned into a pig', yt: 'G8rEv7fiRFM', by: 'Made By Bilibili', hear: '今天 突然 小时候 记得 以前 儿子 了不起' },
+{ id: 'dh-bird', kind: 'donghua', title: '中国奇谭：大鸟', en: 'Yao Chinese Folktales II: looking for a giant bird', yt: 'PiVSmD_QOTU', by: 'Made By Bilibili', hear: '看 月亮 好像 眼睛 梅花' },
+{ id: 'dh-fox', kind: 'donghua', title: '狐妖小红娘', en: 'Fox Spirit Matchmaker: season 13 trailer', yt: 'nE8hy8t-T_k', by: 'Tencent Video', hear: '姐姐 哥哥 一定 可以 做到' }
 );
