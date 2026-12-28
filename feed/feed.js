@@ -47,8 +47,8 @@ const hasSound = () => unlocked && !app.P().fs.mute;
 /* ---------- feed order: unwatched first, easiest and most familiar first; then endless reshuffles ---------- */
 const familiar = c => c.words.filter(w => known(w) || (app.P().words[w]?.b ?? 0) > 0).length / c.words.length;
 const usable = () => navigator.onLine === false ? CLIPS.filter(c => !c.web) : CLIPS; // real videos need a connection
-const firstPass = () => { const seen = app.P().seen, rank = c => (seen[c.id] ? 100 + seen[c.id] - app.today() : 0) + c.hsk - 3 * familiar(c); const from = c => c.tt ? 0 : !c.yt ? 1 : c.kind === 'drama' ? 2 : 3, piles = [[], [], [], []], all = []; usable().sort((a, b) => rank(a) - rank(b)).forEach(c => piles[from(c)].push(c));
-  while (piles.some(p => p.length)) piles.forEach(p => all.push(...p.splice(0, 1))); // TikTok, drawn clip, drama, other video, and round again
+const firstPass = () => { const seen = app.P().seen, rank = c => (seen[c.id] ? 100 + seen[c.id] - app.today() : 0) + c.hsk - 3 * familiar(c); const from = c => c.kind === 'drama' ? 0 : c.tt ? 1 : c.kind === 'donghua' ? 2 : c.yt ? 3 : 4, piles = [[], [], [], [], []], all = []; usable().sort((a, b) => rank(a) - rank(b)).forEach(c => piles[from(c)].push(c));
+  while (piles.some(p => p.length)) piles.forEach(p => all.push(...p.splice(0, 1))); // drama, TikTok, donghua, other video, drawn clip, and round again
   const fresh = c => !seen[c.id]; return [...all.filter(fresh), ...all.filter(c => !fresh(c))].map(c => c.id); };
 const more = () => { let n = shuffle(usable().map(c => c.id)); while (n.length > 1 && n[0] === list[list.length - 1]) n = shuffle(n); list.push(...n); };
 
@@ -218,7 +218,7 @@ setInterval(() => { if (document.hidden || !(playing || api.speaking?.())) retur
 
 /* ---------- explore ---------- */
 let level = 0, query = '', kind = '';
-const KINDS = { '': 'Everything', tiktok: 'TikTok', drama: 'Dramas', cartoon: 'Cartoons', story: 'Stories', song: 'Songs', people: 'Real people' }, isKind = (c, k) => !k || (k === 'tiktok' ? !!c.tt : (c.kind || 'cartoon') === k);
+const KINDS = { '': 'Everything', tiktok: 'TikTok', drama: 'Dramas', donghua: 'Donghua', cartoon: 'Cartoons', story: 'Stories', song: 'Songs', people: 'Real people' }, isKind = (c, k) => !k || (k === 'tiktok' ? !!c.tt : (c.kind || 'cartoon') === k);
 const topBar = v => `<div class="top2"><button class="goal" data-act="fgoals" aria-label="Daily goal"></button><div class="split"><button data-act="feed" ${v === 'feed' ? 'aria-current="page"' : ''}>For you</button><button data-act="explore" ${v === 'explore' ? 'aria-current="page"' : ''}>Explore</button></div>${v === 'feed' ? '<button class="snd" data-act="fsound" aria-label="Sound"></button>' : '<span class="snd0"></span>'}</div>`;
 const flat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[\s，。！？'’]/g, '');
 CLIPS.forEach(c => { c.find = flat([c.title, c.en, c.by || '', ...c.L.flatMap(l => [l.text, l.en]), ...c.words.flatMap(w => [DICT[w].py, DICT[w].en])].join('|')); });
@@ -230,14 +230,14 @@ document.addEventListener('input', e => { if (e.target.id === 'find') { query = 
 /* ---------- flashcards ---------- */
 const still = (s, uid) => { const c = byId[s.c]; return c.web ? thumb(c) : c.video ? `<video src="${c.video}#t=${c.L[s.l].o.at[0]}" muted playsinline preload="metadata"></video>` : art.scene(c, uid); };
 function dress(root) { root.querySelectorAll('[data-still]').forEach(e => { const [id, l] = e.dataset.still.split(':'), o = byId[id].L[+l].o; e.querySelectorAll('[data-l]').forEach(x => { const [a, b] = x.dataset.l.split('-'); x.classList.toggle('on', +l >= +a && +l <= +b); }); e.querySelectorAll('.ch').forEach(x => x.dataset.face = o[x.dataset.who] || 'open'); }); }
-const pic = (s, uid) => `<div class="still" data-still="${s.c}:${s.l}" data-line="${s.l}">${still(s, uid)}</div>`;
-function deck() { const P = app.P(), ws = savedWords(), d = due(), t = app.today(), marks = Object.keys(P.marks);
+const pic = (s, uid) => !byId[s.c] ? '<div class="still"><div class="cover"></div></div>' : `<div class="still" data-still="${s.c}:${s.l}" data-line="${s.l}">${still(s, uid)}</div>`;
+function deck() { const P = app.P(), ws = savedWords(), d = due(), t = app.today(), marks = Object.keys(P.marks).filter(id => byId[id]); // a clip can be taken out after it was saved
   return `<div class="wrap pg deck"><h1>Flashcards</h1><p class="mute">${ws.length ? `${ws.length} saved ${ws.length === 1 ? 'word' : 'words'} · ${d.length} to review today` : 'Every word you save while watching becomes a card here.'}</p>
 ${ws.length ? `<button class="btn" data-act="fcstart">${d.length ? `Review ${d.length} ${d.length === 1 ? 'card' : 'cards'}` : 'Practise anyway'}</button><ul class="saved">${ws.map((w, i) => { const r = P.words[w], n = r.d - t; return `<li>${pic(P.saved[w], 'd' + i)}<button class="sw1" data-act="csay" data-t="${w}"><b class="h">${w}</b><span>${DICT[w].py} · ${DICT[w].en}</span><small>${n <= 0 ? 'Due now' : 'Next in ' + n + (n === 1 ? ' day' : ' days')}</small></button><button class="ib" data-act="fcdrop" data-w="${w}" aria-label="Remove ${w}">${ic('x')}</button></li>`; }).join('')}</ul>` : `<button class="btn" data-act="feed">Start watching</button>`}
 ${marks.length ? `<h2>Bookmarked clips</h2><div class="marks">${marks.map((id, i) => `<button data-act="fopen" data-t="${id}">${pic({ c: id, l: 0 }, 'm' + i)}<b class="h">${byId[id].title}</b><span>${byId[id].en}</span></button>`).join('')}</div>` : ''}</div>`; }
 function flashcard() { const P = app.P(), w = flash.q[flash.i];
   if (!w) return `<div class="wrap done"><span class="bigseal h">完成</span><h1>Cards done</h1><p class="mute">${flash.ok} remembered${flash.again ? `, ${flash.again} to see again` : ''}. Cards you remember come back after 1, 2, 4, 7, 15 and then 30 days.</p><button class="btn" data-act="feed">Back to watching</button></div>`;
-  const d = DICT[w], s = P.saved[w], l = byId[s.c].hear ? { text: d.ex, en: d.exEn } : byId[s.c].L[s.l];
+  const d = DICT[w], s = P.saved[w], from = byId[s.c], l = !from || from.hear ? { text: d.ex, en: d.exEn } : from.L[s.l];
   return `<div class="wrap fc"><div class="ltop"><button class="ib" data-act="cards" aria-label="Stop reviewing">${ic('x')}</button><div class="prog"><i style="width:${flash.i / flash.q.length * 100}%"></i></div><span class="mute">${flash.i + 1}/${flash.q.length}</span></div>
 <div class="fcard" ${flash.open ? '' : 'data-act="fcflip"'}>${pic(s, 'f')}<div class="fbody"><b class="h big">${w}</b>${flash.open ? `<span class="py">${d.py}</span><p class="en">${d.en}</p><p class="from"><span class="h">${l.text.replace(w, `<mark>${w}</mark>`)}</span><small>${l.en}</small></p>` : `<p class="from"><span class="h">${l.text.replace(w, `<mark>${w}</mark>`)}</span></p>`}</div></div></div>
 <div class="foot"><div class="wrap">${flash.open ? `<button class="btn ghost" data-act="fcno">Forgot</button><button class="btn" data-act="fcyes">Remembered</button>` : `<button class="btn" data-act="fcflip">Show answer</button>`}</div></div>`; }

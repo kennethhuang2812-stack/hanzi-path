@@ -403,7 +403,58 @@ window.HP_WORDS = `你好|ni3 hao3|phrase|hello|1||老师，你好！|Hello, tea
 分类|fen1 lei4|verb|to sort, to classify|5|1|垃圾要分类。|Rubbish should be sorted.
 熊|xiong2|noun|bear|4|1|熊喜欢吃鱼。|Bears like eating fish.
 找|zhao3|verb|to look for|1|3|你在找什么？|What are you looking for?
-年|nian2|noun|year|1|3|一年有十二个月。|There are twelve months in a year.`;
+年|nian2|noun|year|1|3|一年有十二个月。|There are twelve months in a year.
+事情|shi4 qing5|noun|matter, thing, business|2|3|我有一件事情想问你。|I have something I want to ask you.
+特意|te4 yi4|adverb|specially, on purpose|6|1|我特意来看你。|I came specially to see you.
+专门|zhuan1 men2|adverb|specially, for one purpose|4|1|这个是专门给你买的。|This was bought especially for you.
+不对|bu2 dui4|phrase|wrong, that's not right||1|这个字写得不对。|This character is written wrong.
+这样|zhe4 yang4|pronoun|like this, this way|2|3|这样写就对了。|Writing it like this is right.
+他们|ta1 men5|pronoun|they, them|1|3|他们是我的朋友。|They are my friends.
+飞机|fei1 ji1|noun|aeroplane|1|2|我们坐飞机去北京。|We're flying to Beijing.
+叶子|ye4 zi5|noun|leaf|4|1|树上的叶子黄了。|The leaves on the tree have turned yellow.
+草|cao3|noun|grass|3|1|小狗在草上跑。|The puppy is running on the grass.
+永远|yong3 yuan3|adverb|forever, always|4|2|我永远是你的朋友。|I'll always be your friend.
+意外|yi4 wai4|adjective|unexpected; also accident|5|2|这个结果很意外。|This result is unexpected.
+意思|yi4 si5|noun|meaning|2|2|这个词是什么意思？|What does this word mean?
+说明|shuo1 ming2|verb|to explain; to show, to prove|4|2|这说明他没来过。|This shows he hasn't been here.
+加入|jia1 ru4|verb|to join|4|2|欢迎加入我们！|Welcome to the team!
+一直|yi4 zhi2|adverb|all along, continuously|3|3|他一直在学中文。|He has been learning Chinese all along.
+偷偷|tou1 tou1|adverb|secretly, on the quiet|6|1|他偷偷买了一个蛋糕。|He secretly bought a cake.
+准备|zhun3 bei4|verb|to prepare, to get ready|2|3|我在准备晚饭。|I'm getting dinner ready.
+后悔|hou4 hui3|verb|to regret|4|1|别做让自己后悔的事。|Don't do things you'll regret.
+冲动|chong1 dong4|adjective|impulsive|6|1|买东西不要太冲动。|Don't be too impulsive when you shop.
+动物|dong4 wu4|noun|animal|3|2|你最喜欢什么动物？|Which animal do you like best?
+区别|qu1 bie2|noun|difference|4|1|这两个词有什么区别？|What's the difference between these two words?
+往|wang3|preposition|towards|2|2|往前走，就到了。|Walk ahead and you're there.
+别|bie2|adverb|don't (do something)|2|3|别说话！|Don't talk!
+回头|hui2 tou2|verb|to turn around, to look back|6|1|他走的时候没有回头。|He didn't look back when he left.
+故事|gu4 shi5|noun|story|3|2|妈妈给我讲故事。|Mum tells me stories.
+梦见|meng4 jian4|verb|to dream of||1|昨天我梦见你了。|I dreamed of you yesterday.
+讲|jiang3|verb|to tell, to speak|3|2|老师讲得很清楚。|The teacher explains things clearly.
+完美|wan2 mei3|adjective|perfect|5|2|没有人是完美的。|Nobody is perfect.
+爱人|ai4 ren5|noun|loved one; husband or wife|3|1|她是我的爱人。|She is my wife.
+看见|kan4 jian4|verb|to see|1|2|我看见他了。|I saw him.
+技能|ji4 neng2|noun|skill|5|1|做饭是一个有用的技能。|Cooking is a useful skill.
+职业|zhi2 ye4|noun|profession, job|4|2|你的职业是什么？|What's your profession?
+没有|mei2 you3|verb|to not have; there isn't|1|3|我没有时间。|I don't have time.
+原来|yuan2 lai2|adverb|so it turns out; originally|4|2|原来你在这里！|So this is where you are!
+沙漠|sha1 mo4|noun|desert|5|1|沙漠里没有水。|There's no water in the desert.
+太阳|tai4 yang2|noun|sun|3|1|今天太阳很大。|The sun is strong today.
+帽子|mao4 zi5|noun|hat|4|1|她戴着一个红帽子。|She's wearing a red hat.
+可怕|ke3 pa4|adjective|frightening, scary|5|1|这个电影很可怕。|This film is scary.
+进入|jin4 ru4|verb|to enter|4|3|他进入了一个大公司。|He joined a big company.
+突然|tu1 ran2|adverb|suddenly|3|2|突然下雨了。|It suddenly started raining.
+小时候|xiao3 shi2 hou5|phrase|when one was little|2|1|小时候我住在上海。|When I was little I lived in Shanghai.
+记得|ji4 de5|verb|to remember|2|2|你还记得我吗？|Do you still remember me?
+以前|yi3 qian2|noun|before, in the past|3|2|我以前不喜欢吃鱼。|I didn't like fish before.
+儿子|er2 zi5|noun|son|1|2|他有一个儿子。|He has a son.
+了不起|liao3 bu5 qi3|adjective|amazing, remarkable|5|1|你真了不起！|You're amazing!
+好像|hao3 xiang4|verb|to seem, to be like|3|2|他好像不高兴。|He seems unhappy.
+眼睛|yan3 jing5|noun|eye|2|2|她的眼睛很大。|She has big eyes.
+梅花|mei2 hua1|noun|plum blossom|6|1|冬天梅花开了。|Plum blossom comes out in winter.
+姐姐|jie3 jie5|noun|older sister|1|2|我姐姐是医生。|My older sister is a doctor.
+做到|zuo4 dao4|verb|to manage to do, to achieve||2|你一定能做到。|You can definitely do it.
+字|zi4|noun|(written) character, word|1|2|这个字怎么写？|How do you write this character?`;
 window.HP_CHARS = `你|ni3|you
 好|hao3|good
 什|shen2|what
@@ -717,4 +768,47 @@ window.HP_CHARS = `你|ni3|you
 哨|shao4|whistle
 垃|la1|(in "rubbish")
 圾|ji1|(in "rubbish")
-类|lei4|kind, type`;
+类|lei4|kind, type
+事|shi4|matter, thing
+情|qing2|feeling; situation
+特|te4|special
+专|zhuan1|special; expert
+门|men2|door
+样|yang4|appearance; kind
+他|ta1|he, him
+飞|fei1|to fly
+叶|ye4|leaf
+永|yong3|forever
+远|yuan3|far
+入|ru4|to enter
+直|zhi2|straight; directly
+偷|tou1|to steal; secretly
+准|zhun3|accurate; to allow
+备|bei4|to prepare
+悔|hui3|to regret
+冲|chong1|to rush
+动|dong4|to move
+区|qu1|area; to distinguish
+别|bie2|other; don't
+头|tou2|head
+故|gu4|old; reason
+梦|meng4|dream
+完|wan2|to finish; whole
+美|mei3|beautiful
+技|ji4|skill
+职|zhi2|job, duty
+原|yuan2|original
+沙|sha1|sand
+漠|mo4|desert
+太|tai4|too, extremely
+帽|mao4|hat
+怕|pa4|to fear
+突|tu1|sudden
+记|ji4|to remember; to write down
+前|qian2|front; before
+了|liao3|to finish (also le, a particle)
+像|xiang4|to resemble
+眼|yan3|eye
+睛|jing1|eyeball
+梅|mei2|plum
+姐|jie3|older sister`;

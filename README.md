@@ -45,7 +45,7 @@ Real videos are listed in `feed/videos.js` and play in YouTube's or TikTok's own
 
 - Most videos list **words to listen for** (`hear`). Don't copy their scripts.
 - Only videos licensed **CC BY** ("Creative Commons Attribution" in the YouTube description) can have full tappable captions (`lines`). Keep the credit.
-- Dramas and cartoons must come from the **rights holder's own channel**, never a fan upload.
+- Dramas and donghua must come from the **rights holder's own channel**, never a fan upload.
 - TikTok clips use `tt` (the number at the end of the video's address) and the account name in `by`. TikTok's player has no speed control.
 - Owners can remove a video or stop it playing elsewhere at any time. The app then says so and you can swipe on.
 
